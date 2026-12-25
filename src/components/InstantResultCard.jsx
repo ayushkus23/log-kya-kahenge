@@ -20,9 +20,9 @@ function pickSituationEmoji(situation, angle = '') {
 function InstantResultCard({
   confession,
   report,
-  caseNumber,
   onShareMeme,
   onOpenFullReport,
+  onNewConfession,
 }) {
   const [replyIndex, setReplyIndex] = useState(0);
 
@@ -42,9 +42,9 @@ function InstantResultCard({
   return (
     <article
       className="instant-card"
-      aria-label="Rishtedaar Sena ka turant jawab"
+      aria-label="Rishtedaar Sena ka faisla"
     >
-      {/* Pure CSS celebratory/drama confetti burst on card pop */}
+      {/* Pure CSS confetti burst on card pop */}
       <div className="instant-card__confetti" aria-hidden="true">
         <span className="confetti-bit confetti-bit--1" />
         <span className="confetti-bit confetti-bit--2" />
@@ -54,14 +54,14 @@ function InstantResultCard({
         <span className="confetti-bit confetti-bit--6" />
       </div>
 
-      {/* Subtle CSS chai-cup stain & mascot watermark */}
+      {/* Subtle CSS chai-cup stain & Uncle mascot watermark */}
       <span className="instant-card__chai-stain" aria-hidden="true" />
       <RishtedaarLogo
         variant="watermark"
         className="instant-card__watermark"
       />
 
-      {/* Top card bar with mascot icon, reaction emoji & risk score */}
+      {/* Top card bar */}
       <div className="instant-card__header">
         <div className="instant-card__brand">
           <RishtedaarLogo variant="mini" />
@@ -70,7 +70,7 @@ function InstantResultCard({
               {activeReply.speaker} • {activeReply.angle}
             </span>
             <span className="instant-card__case">
-              CASE {caseNumber} • RISK {report.riskScore}/100
+              SOCIAL RISK {report.riskScore}/100
             </span>
           </div>
         </div>
@@ -80,17 +80,12 @@ function InstantResultCard({
         </span>
       </div>
 
-      {/* User input echo */}
-      <p className="instant-card__echo">
-        <strong>Tumne kaha:</strong> &ldquo;{report.situation.cueSnippet}&rdquo;
-      </p>
-
-      {/* Main 1-2 line punchy reply */}
+      {/* Punchy 1-2 line reply */}
       <blockquote className="instant-card__quote" key={replyIndex}>
         {activeReply.text}
       </blockquote>
 
-      {/* Immediately visible primary Share as Meme + cycle + full report actions */}
+      {/* Clean, focused actions right inside card */}
       <div className="instant-card__actions">
         <button
           type="button"
@@ -109,13 +104,22 @@ function InstantResultCard({
             Ek Aur Taana 🔄
           </button>
         )}
+      </div>
 
+      <div className="instant-card__subactions">
         <button
           type="button"
-          className="btn-action btn-action--subtle"
+          className="link-btn"
+          onClick={onNewConfession}
+        >
+          + Naya Kaand Likho
+        </button>
+        <button
+          type="button"
+          className="link-btn"
           onClick={onOpenFullReport}
         >
-          Full Report, WhatsApp &amp; Memes →
+          Poora Report (WhatsApp Chat &amp; Memes) →
         </button>
       </div>
     </article>

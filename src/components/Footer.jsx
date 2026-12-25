@@ -1,12 +1,9 @@
 function Footer() {
   return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <p className="footer__brand">LOG KYA KAHENGE? — The Rishtedaar Engine</p>
+    <footer className="footer footer--minimal">
+      <div className="container footer__minimal-inner">
         <p className="footer__note">
-          Sirf mazaak aur entertainment ke liye. Kisi asli bua, fufa ya tau ko
-          thes nahi pahunchayi gayi (par unka WhatsApp aaye toh hum zimmedar
-          nahi).
+          LOG KYA KAHENGE? — Sirf mazaak aur entertainment ke liye ☕
         </p>
       </div>
     </footer>

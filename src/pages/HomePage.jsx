@@ -1,12 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import ComicSticker from '../components/ComicSticker.jsx';
 import ConfessionForm from '../components/ConfessionForm.jsx';
-import HighlightCard from '../components/HighlightCard.jsx';
-import CastStrip from '../components/CastStrip.jsx';
 import InstantResultCard from '../components/InstantResultCard.jsx';
 import ShareMemeModal from '../components/ShareMemeModal.jsx';
 import RishtedaarLogo from '../components/RishtedaarLogo.jsx';
-import { HIGHLIGHTS } from '../data/courtContent.js';
 
 const INLINE_LOADING_LINES = [
   'Rishtedaar soch rahe hain... 🤔',
@@ -14,16 +10,15 @@ const INLINE_LOADING_LINES = [
 ];
 
 function HomePage({
-  caseNumber,
   resetKey,
   lastConfession,
-  lastCategory,
   isAnalyzing,
   report,
   onSubmitConfession,
+  onStartNew,
   onOpenFullReport,
 }) {
-  const resultAnchorRef = useRef(null);
+  const focusRef = useRef(null);
   const [loadingMsgIdx, setLoadingMsgIdx] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareSelection, setShareSelection] = useState(null);
@@ -39,11 +34,11 @@ function HomePage({
     return () => clearInterval(timer);
   }, [isAnalyzing]);
 
-  // Auto-scroll smoothly right to the loader / instant result card so user never searches
+  // Smoothly keep active loader / result card centered in viewport
   useEffect(() => {
     if (!isAnalyzing && !report) return;
     const frameId = requestAnimationFrame(() => {
-      resultAnchorRef.current?.scrollIntoView({
+      focusRef.current?.scrollIntoView({
         behavior: 'smooth',
         block: 'center',
       });
@@ -75,84 +70,54 @@ function HomePage({
     setShareOpen(true);
   };
 
+  const showResultStage = isAnalyzing || Boolean(report);
+
   return (
-    <div className="home">
-      <div className="container">
-        {/* Hero section */}
-        <section className="hero" aria-labelledby="hero-heading">
-          <ComicSticker
-            variant="yellow"
-            shape="tag"
-            tilt={-9}
-            className="hero__sticker-left"
-          >
-            100% JUDGY
-          </ComicSticker>
+    <div className="home home--minimal">
+      <div className="container container--narrow">
+        {/* STATE A: Input Focus (before submitting) */}
+        {!showResultStage && (
+          <section className="focus-stage" aria-label="Apni situation likho">
+            <div className="minimal-hero">
+              <h1 className="minimal-hero__title">
+                WELCOME TO THE FAMILY COURT.
+              </h1>
+              <p className="minimal-hero__sub">
+                Teri life. Unke taane. Zero shanti.
+              </p>
+            </div>
 
-          <ComicSticker shape="starburst" className="hero__sticker-right">
-            FULL
-            <br />
-            CHAI
-          </ComicSticker>
+            <ConfessionForm
+              key={resetKey}
+              initialValue={lastConfession}
+              onSubmit={onSubmitConfession}
+            />
+          </section>
+        )}
 
-          <div className="hero__alert">
-            <span className="hero__alert-dot" aria-hidden="true" />
-            <span>KHAANDAAN ALERT!</span>
-          </div>
-
-          <h1 className="hero__title" id="hero-heading">
-            WELCOME TO THE
-            <br />
-            <span className="hero__highlight">
-              FAMILY COURT<span className="hero__period">.</span>
-            </span>
-          </h1>
-
-          <div className="hero__subtitle-wrap">
-            <p className="hero__subtitle">
-              Teri life. Unke taane. Zero shanti.
-            </p>
-          </div>
-
-          {/* Compact mobile-only stickers */}
-          <div className="hero__sub-stickers">
-            <ComicSticker variant="yellow" shape="tag" tilt={-3}>
-              100% JUDGY
-            </ComicSticker>
-            <ComicSticker variant="orange" shape="pill" tilt={2}>
-              CHAI READY HAI
-            </ComicSticker>
-          </div>
-        </section>
-
-        {/* Main confession input box */}
-        <section
-          className="confession-section"
-          aria-label="Apna kaand submit karo"
-        >
-          <ConfessionForm
-            key={resetKey}
-            initialValue={lastConfession}
-            initialCategory={lastCategory}
-            caseNumber={caseNumber}
-            onSubmit={onSubmitConfession}
-          />
-
-          <ComicSticker
-            variant="black"
-            shape="tag"
-            tilt={7}
-            className="confession-side-sticker"
-          >
-            BINA MAANGE GYAAN • EST. 1995
-          </ComicSticker>
-
-          {/* Instant inline loader + Result Meme Card directly under input box */}
-          <div
-            ref={resultAnchorRef}
-            className="instant-result-slot"
+        {/* STATE B / C: Collapsed Input Bar + ONLY the Single Latest Result */}
+        {showResultStage && (
+          <section
+            ref={focusRef}
+            className="focus-stage focus-stage--result"
             aria-live="polite"
+            aria-label="Rishtedaar Sena Result"
           >
+            {/* Collapsed 1-line input summary bar */}
+            <div className="collapsed-input">
+              <div className="collapsed-input__text-wrap">
+                <span className="collapsed-input__label">TUMNE KAHA:</span>
+                <p className="collapsed-input__quote">&ldquo;{lastConfession}&rdquo;</p>
+              </div>
+              <button
+                type="button"
+                className="collapsed-input__edit"
+                onClick={onStartNew}
+              >
+                Edit / Naya Likho
+              </button>
+            </div>
+
             {isAnalyzing && (
               <div className="inline-loader">
                 <RishtedaarLogo
@@ -174,39 +139,13 @@ function HomePage({
               <InstantResultCard
                 confession={lastConfession}
                 report={report}
-                caseNumber={caseNumber}
                 onShareMeme={handleOpenShare}
                 onOpenFullReport={onOpenFullReport}
+                onNewConfession={() => onStartNew(true)}
               />
             )}
-          </div>
-        </section>
-
-        {/* Three funny Hinglish highlights */}
-        <section className="highlights" aria-label="Adalat ki khaas baatein">
-          <div className="section-divider">
-            <span className="section-divider__text">
-              Sarkari Guarantee • No Refund, No Peace
-            </span>
-          </div>
-
-          <div className="highlights__grid">
-            {HIGHLIGHTS.map((item) => (
-              <HighlightCard
-                key={item.id}
-                badge={item.badge}
-                badgeShape={item.badgeShape}
-                kicker={item.kicker}
-                title={item.title}
-                description={item.description}
-                tone={item.tone}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Interactive 6-character lineup */}
-        <CastStrip />
+          </section>
+        )}
       </div>
 
       {report && (
