@@ -152,7 +152,10 @@ export function generateVerdictReport(confessionText, selectedTopic = 'auto') {
     };
   });
 
-  const matchedMemes = getRelevantMemes(situation.memeCategory);
+  const matchedMemes = getRelevantMemes(
+    situation.memeCategory,
+    situation.scenarioKey
+  );
   const featuredMeme = matchedMemes[0] || MEME_CATALOG[0];
 
   return {

@@ -15,10 +15,14 @@ function MemeCard({ meme }) {
         <span className={`sticker sticker--${meme.tone} sticker--tag meme-card__cat`}>
           {meme.category}
         </span>
-        <span className="meme-card__edition">KHAANDAAN MEME DESK</span>
+        <span className="meme-card__edition">{meme.templateName}</span>
       </div>
 
       <div className="meme-card__body">
+        {meme.setupLine && (
+          <p className="meme-card__setup">{meme.setupLine}</p>
+        )}
+
         <div className="meme-card__stage">
           {!showFallback ? (
             <img
@@ -47,7 +51,7 @@ function MemeCard({ meme }) {
         </div>
 
         <div className="meme-card__caption-box">
-          <span className="meme-card__caption-label">REACTION:</span>
+          <span className="meme-card__caption-label">PUNCHLINE:</span>
           <p className="meme-card__caption">{meme.reactionCaption}</p>
         </div>
       </div>

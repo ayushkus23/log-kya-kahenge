@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { generateVerdictReport } from '../utils/rishtedaarEngine.js';
+import { MEME_CATALOG } from '../data/memesCatalog.js';
 
 const TEST_SCENARIOS = [
   {
@@ -184,7 +187,15 @@ assert.ok(
   `Expected varied relative selections, got only ${relativeSets.size} unique sets`
 );
 
-console.log(`PASSED ${results.length} scenarios! Unique dialogues: ${allDialogues.size}, Unique relative combinations: ${relativeSets.size}`);
+// Verify every meme image in catalog exists locally in public/memes/
+for (const meme of MEME_CATALOG) {
+  const filePath = path.resolve(process.cwd(), 'public', meme.imagePath.replace(/^\//, ''));
+  assert.ok(fs.existsSync(filePath), `Missing meme image on disk: ${filePath}`);
+  const stats = fs.statSync(filePath);
+  assert.ok(stats.size > 5000, `Meme image unexpectedly tiny (${stats.size}B): ${filePath}`);
+}
+
+console.log(`PASSED ${results.length} scenarios + ${MEME_CATALOG.length} real meme image checks! Unique dialogues: ${allDialogues.size}, Unique relative combinations: ${relativeSets.size}`);
 for (const r of results) {
   console.log(
     `- [${r.score}/100] ${r.name} => ${r.topic} | ${r.type} | ${r.emotion} | Relatives: ${r.relatives}`
