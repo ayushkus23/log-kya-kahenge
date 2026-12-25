@@ -93,6 +93,41 @@
   gap: 0.35rem;
 }
 
+.masthead__title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.uncle-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.uncle-logo--header {
+  width: clamp(38px, 5vw, 52px);
+  height: clamp(38px, 5vw, 52px);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  transition: transform 0.2s ease;
+}
+
+.masthead__brand:hover .uncle-logo--header {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.uncle-logo--mini {
+  width: 44px;
+  height: 44px;
+}
+
+.uncle-logo--watermark {
+  width: 98px;
+  height: 98px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
 .masthead__logo {
   font-family: var(--font-display);
   font-size: clamp(1.55rem, 3.6vw, 2.75rem);
@@ -622,6 +657,282 @@
   color: var(--ink-muted);
 }
 
+/* ---------- Instant Inline Loader & Result Meme Card ---------- */
+.instant-result-slot {
+  margin-top: 1.5rem;
+  scroll-margin-top: 1.25rem;
+}
+
+.inline-loader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--paper);
+  border: var(--border-thick);
+  border-radius: 14px;
+  padding: 1.05rem 1.25rem;
+  box-shadow: var(--shadow-md);
+  animation: message-pop 0.22s ease-out both;
+}
+
+.inline-loader__mascot {
+  animation: mascot-bob 0.75s ease-in-out infinite;
+}
+
+.inline-loader__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.inline-loader__text {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.inline-loader__bar {
+  height: 12px;
+  background-color: var(--cream);
+  border: var(--border-thin);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.inline-loader__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0px,
+    var(--red) 10px,
+    var(--yellow) 10px,
+    var(--yellow) 20px
+  );
+  background-size: 28px 28px;
+  animation: hazard-move 0.75s linear infinite;
+}
+
+/* Eye-Catching Textured Instant Result Meme Card */
+.instant-card {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-thick);
+  border-radius: 16px;
+  padding: clamp(1.15rem, 3vw, 1.65rem);
+  box-shadow: 9px 9px 0 var(--yellow), 12px 12px 0 var(--ink);
+  /* Vintage ruled paper + chai-tinted retro meme card texture */
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 29px,
+      rgba(140, 20, 40, 0.06) 30px
+    ),
+    radial-gradient(circle at 86% 24%, rgba(196, 118, 42, 0.08) 0%, transparent 45%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: card-pop-bounce 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+/* Subtle CSS chai-cup stain ring */
+.instant-card__chai-stain {
+  position: absolute;
+  top: -18px;
+  right: 18%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 6px solid rgba(164, 96, 36, 0.14);
+  box-shadow: inset 0 0 0 3px rgba(164, 96, 36, 0.06);
+  transform: rotate(12deg) scale(1.08, 0.94);
+  pointer-events: none;
+}
+
+.instant-card__watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  transform: rotate(-12deg);
+}
+
+/* Confetti burst bits */
+.instant-card__confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-bit {
+  position: absolute;
+  top: 16%;
+  width: 11px;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  opacity: 0;
+  animation: confetti-burst 0.95s ease-out forwards;
+}
+
+.confetti-bit--1 {
+  left: 14%;
+  background-color: var(--yellow);
+  --tx: -36px;
+  --ty: -44px;
+}
+
+.confetti-bit--2 {
+  left: 32%;
+  background-color: var(--red);
+  --tx: -16px;
+  --ty: -56px;
+  animation-delay: 0.05s;
+}
+
+.confetti-bit--3 {
+  left: 50%;
+  background-color: var(--orange);
+  --tx: 10px;
+  --ty: -52px;
+}
+
+.confetti-bit--4 {
+  left: 68%;
+  background-color: var(--yellow);
+  --tx: 28px;
+  --ty: -46px;
+  animation-delay: 0.04s;
+}
+
+.confetti-bit--5 {
+  left: 84%;
+  background-color: var(--red);
+  --tx: 40px;
+  --ty: -38px;
+}
+
+.confetti-bit--6 {
+  left: 24%;
+  background-color: var(--orange);
+  --tx: -28px;
+  --ty: -32px;
+  animation-delay: 0.08s;
+}
+
+.instant-card__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.instant-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  min-width: 0;
+}
+
+.instant-card__speaker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  color: var(--red);
+  line-height: 1.15;
+}
+
+.instant-card__case {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.instant-card__emoji {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(2px 2px 0 rgba(23, 18, 16, 0.2));
+}
+
+.instant-card__echo {
+  position: relative;
+  z-index: 2;
+  background-color: var(--cream);
+  border: var(--border-thin);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.instant-card__quote {
+  position: relative;
+  z-index: 2;
+  background-color: var(--red);
+  color: var(--cream-soft);
+  border: var(--border-thick);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  font-family: var(--font-poster);
+  font-size: clamp(1.22rem, 2.8vw, 1.65rem);
+  line-height: 1.24;
+  box-shadow: 4px 4px 0 var(--ink);
+  animation: message-pop 0.26s ease-out both;
+}
+
+.instant-card__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+@keyframes card-pop-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(16px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 20px), var(--ty, -45px)) rotate(240deg) scale(0.75);
+  }
+}
+
 /* ---------- Section Rule Divider ---------- */
 .section-divider {
   display: flex;
@@ -948,7 +1259,25 @@
   }
 
   .masthead__logo {
-    font-size: 1.55rem;
+    font-size: 1.38rem;
+  }
+
+  .masthead__title-row {
+    gap: 0.45rem;
+  }
+
+  .uncle-logo--header {
+    width: 34px;
+    height: 34px;
+  }
+
+  .instant-card {
+    box-shadow: 5px 5px 0 var(--yellow), 8px 8px 0 var(--ink);
+    padding: 1rem;
+  }
+
+  .instant-card__actions .btn-action {
+    width: 100%;
   }
 
   .ticker__badge {

@@ -48,6 +48,8 @@
 
 /* Punchy Hero Reply Card (1-2 Line Instant Roast) */
 .hero-reply-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--red);
   color: var(--cream-soft);
   border: var(--border-thick);
@@ -59,6 +61,13 @@
   flex-direction: column;
   gap: 0.95rem;
   margin-bottom: 1.25rem;
+}
+
+.hero-reply-card__watermark {
+  position: absolute;
+  right: -8px;
+  bottom: -10px;
+  transform: rotate(-10deg);
 }
 
 .hero-reply-card__top {

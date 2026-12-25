@@ -1,4 +1,5 @@
 import { TICKER_ITEMS } from '../data/courtContent.js';
+import RishtedaarLogo from './RishtedaarLogo.jsx';
 
 function Masthead({ onLogoClick }) {
   const todayLabel = new Intl.DateTimeFormat('en-IN', {
@@ -21,7 +22,7 @@ function Masthead({ onLogoClick }) {
         </div>
       </div>
 
-      {/* Main masthead banner */}
+      {/* Main masthead banner with cartoon Uncle mascot */}
       <div className="masthead__banner">
         <div className="container masthead__banner-inner">
           <div className="masthead__stat" aria-hidden="true">
@@ -37,8 +38,11 @@ function Masthead({ onLogoClick }) {
             onClick={onLogoClick}
             aria-label="LOG KYA KAHENGE? Home pe wapas jaao"
           >
-            <span className="masthead__logo">
-              LOG KYA KAHENGE<span className="masthead__logo-q">?</span>
+            <span className="masthead__title-row">
+              <RishtedaarLogo variant="header" />
+              <span className="masthead__logo">
+                LOG KYA KAHENGE<span className="masthead__logo-q">?</span>
+              </span>
             </span>
             <span className="masthead__tagline">The Rishtedaar Engine</span>
           </button>

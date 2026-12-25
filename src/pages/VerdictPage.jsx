@@ -7,6 +7,7 @@ import RelativeVerdictCard from '../components/RelativeVerdictCard.jsx';
 import MemeCard from '../components/MemeCard.jsx';
 import SurvivalModePanel from '../components/SurvivalModePanel.jsx';
 import ShareMemeModal from '../components/ShareMemeModal.jsx';
+import RishtedaarLogo from '../components/RishtedaarLogo.jsx';
 
 function VerdictPage({
   confession,
@@ -106,8 +107,12 @@ function VerdictPage({
             RISHTEDAAR SENA KA SEEDHA JAWAB.
           </h1>
 
-          {/* Punchy 1-2 line featured reply + Share as Meme CTA */}
+          {/* Punchy 1-2 line featured reply + mascot watermark + Share as Meme CTA */}
           <div className="hero-reply-card">
+            <RishtedaarLogo
+              variant="watermark"
+              className="hero-reply-card__watermark"
+            />
             <div className="hero-reply-card__top">
               <span className="sticker sticker--black sticker--tag">
                 {activeHeroReply.speaker} • {activeHeroReply.angle}
