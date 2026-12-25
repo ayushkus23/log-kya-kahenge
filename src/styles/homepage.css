@@ -31,6 +31,25 @@
   text-align: center;
 }
 
+.masthead__history-btn {
+  background-color: var(--yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--cream);
+  border-radius: 999px;
+  padding: 0.16rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.masthead__history-btn:hover {
+  background-color: var(--cream);
+  transform: translateY(-1px);
+}
+
 .masthead__banner {
   border-bottom: var(--border-thick);
   padding-block: clamp(0.85rem, 2vw, 1.35rem);
@@ -990,6 +1009,80 @@
   animation: message-pop 0.26s ease-out both;
 }
 
+/* Embedded Real Meme inside InstantResultCard */
+.instant-meme {
+  position: relative;
+  z-index: 2;
+  background-color: var(--paper);
+  border: var(--border-thick);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.instant-meme__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--ink);
+  color: var(--yellow);
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.instant-meme__tag {
+  background-color: var(--yellow);
+  color: var(--ink);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+.instant-meme__title {
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.instant-meme__setup {
+  padding: 0.6rem 0.85rem 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+}
+
+.instant-meme__frame {
+  margin-inline: 0.75rem;
+  border: var(--border-thin);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--ink);
+}
+
+.instant-meme__img {
+  width: 100%;
+  max-height: 245px;
+  display: block;
+  object-fit: contain;
+  background-color: #171210;
+}
+
+.instant-meme__caption {
+  padding: 0.55rem 0.85rem 0.7rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--red);
+  text-align: center;
+}
+
 .instant-card__actions {
   position: relative;
   z-index: 2;
@@ -1699,7 +1792,12 @@
   }
 
   .masthead__meta-inner {
-    justify-content: center;
+    justify-content: space-between;
+  }
+
+  .masthead__meta-center {
+    text-align: left;
+    font-size: 0.64rem;
   }
 
   .masthead__logo {

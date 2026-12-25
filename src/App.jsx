@@ -141,6 +141,7 @@ function App() {
         <main className="app-main">
           {view === 'home' && (
             <HomePage
+              caseNumber={caseNumber}
               resetKey={resetKey}
               lastConfession={confession}
               isAnalyzing={isAnalyzing}

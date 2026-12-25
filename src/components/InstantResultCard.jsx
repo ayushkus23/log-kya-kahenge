@@ -32,10 +32,14 @@ function InstantResultCard({
   onNewConfession,
 }) {
   const [replyIndex, setReplyIndex] = useState(0);
+  const [memeImgFailed, setMemeImgFailed] = useState(false);
+
+  const meme = report.featuredMeme;
 
   useEffect(() => {
     setReplyIndex(0);
-  }, [confession, report]);
+    setMemeImgFailed(false);
+  }, [confession, report, meme?.imagePath]);
 
   const replies = report.heroReplies || [];
   const activeReply = replies[replyIndex % Math.max(1, replies.length)] || {
@@ -68,7 +72,7 @@ function InstantResultCard({
         className="instant-card__watermark"
       />
 
-      {/* Top card bar: Big cute cartoon character + reaction sticker */}
+      {/* Top card bar: Cute cartoon character + reaction sticker */}
       <div className="instant-card__header">
         <div className="instant-card__brand">
           <CharacterAvatar
@@ -93,7 +97,7 @@ function InstantResultCard({
         </span>
       </div>
 
-      {/* Visual Social Risk Gauge (green -> yellow -> orange -> maroon gradient) */}
+      {/* Visual Social Risk Gauge */}
       <div className="instant-risk" aria-label={`Social Risk ${riskScore} out of 100`}>
         <div className="instant-risk__top">
           <span className="instant-risk__title">
@@ -115,14 +119,13 @@ function InstantResultCard({
         </div>
       </div>
 
-      {/* Maroon Taana Box with decorative stitched border & cute steaming Chai doodle */}
+      {/* Maroon Taana Box with dashed inner frame & steaming Chai doodle */}
       <div className="instant-card__quote-wrap">
         <svg
           viewBox="0 0 48 48"
           className="instant-card__chai-doodle"
           aria-hidden="true"
         >
-          {/* Steam puffs */}
           <path
             d="M17 13 Q14 9 18 5 M24 12 Q21 8 25 4 M31 13 Q28 9 32 5"
             fill="none"
@@ -130,7 +133,6 @@ function InstantResultCard({
             strokeWidth="2.4"
             strokeLinecap="round"
           />
-          {/* Cute chai cup */}
           <path
             d="M12 18 H34 V30 C34 36, 12 36, 12 30 Z"
             fill="#fbf2db"
@@ -138,7 +140,6 @@ function InstantResultCard({
             strokeWidth="2.8"
             strokeLinejoin="round"
           />
-          {/* Handle */}
           <path
             d="M34 21 C40 21, 40 29, 34 29"
             fill="none"
@@ -146,7 +147,6 @@ function InstantResultCard({
             strokeWidth="2.8"
             strokeLinecap="round"
           />
-          {/* Chai surface */}
           <line x1="15" y1="22" x2="31" y2="22" stroke="#df641b" strokeWidth="3" strokeLinecap="round" />
         </svg>
 
@@ -154,6 +154,31 @@ function InstantResultCard({
           {activeReply.text}
         </blockquote>
       </div>
+
+      {/* Matched Real Meme Image directly inside the Result Card */}
+      {meme && !memeImgFailed && meme.imagePath && (
+        <div className="instant-meme">
+          <div className="instant-meme__head">
+            <span className="instant-meme__tag">
+              MEME • {meme.category.toUpperCase()}
+            </span>
+            <span className="instant-meme__title">{meme.templateName}</span>
+          </div>
+
+          <p className="instant-meme__setup">{meme.setupLine}</p>
+
+          <div className="instant-meme__frame">
+            <img
+              src={meme.imagePath}
+              alt={`${meme.templateName} meme`}
+              className="instant-meme__img"
+              onError={() => setMemeImgFailed(true)}
+            />
+          </div>
+
+          <p className="instant-meme__caption">{meme.reactionCaption}</p>
+        </div>
+      )}
 
       {/* Playful action buttons right inside the card */}
       <div className="instant-card__actions">
@@ -191,7 +216,7 @@ function InstantResultCard({
           className="link-btn"
           onClick={onOpenFullReport}
         >
-          Poora Report (WhatsApp Chat &amp; Memes) →
+          Poora Report (WhatsApp Chat &amp; All Memes) →
         </button>
       </div>
     </article>

@@ -1,12 +1,9 @@
 import { useRef, useState } from 'react';
+import { SAMPLE_CONFESSIONS } from '../data/courtContent.js';
 
-const QUICK_SAMPLES = [
-  'Maine job chhod di hai',
-  'Abhi shaadi nahi karni',
-  'Business start kiya hai',
-];
+const MAX_LENGTH = 400;
 
-function ConfessionForm({ initialValue = '', onSubmit }) {
+function ConfessionForm({ initialValue = '', caseNumber, onSubmit }) {
   const [text, setText] = useState(initialValue);
   const [error, setError] = useState('');
   const [isShaking, setIsShaking] = useState(false);
@@ -42,7 +39,7 @@ function ConfessionForm({ initialValue = '', onSubmit }) {
 
     if (!cleaned) {
       setError(
-        'Arre ruk ja! Khaali parcha mat bhej — batao toh kya kaand kiya!'
+        'Arre ruk ja! Khaali parcha leke adalat mein aayega kya? Pehle kaand batao!'
       );
       triggerShake();
       textareaRef.current?.focus();
@@ -65,26 +62,47 @@ function ConfessionForm({ initialValue = '', onSubmit }) {
     }
   };
 
+  const isNearLimit = text.length > MAX_LENGTH - 50;
+
   return (
     <form
-      className={`docket docket--clean ${isShaking ? 'docket--shake' : ''}`}
+      className={`docket ${isShaking ? 'docket--shake' : ''}`}
       onSubmit={handleFormSubmit}
       noValidate
     >
+      <div className="paper-tape" aria-hidden="true" />
+
+      <div className="docket__header">
+        <span>MUQADMA NO. {caseNumber || 'LKK-2026'}</span>
+        <span className="docket__status">
+          <span className="docket__live-dot" aria-hidden="true" />
+          <span>Baithak Chalu Hai</span>
+        </span>
+      </div>
+
       <div className="docket__body">
-        <label className="sr-only" htmlFor="confession-input">
-          Apni situation likho
-        </label>
+        <div className="docket__label-row">
+          <label className="docket__label" htmlFor="confession-input">
+            Apna Kaand Yahan Darj Karo
+          </label>
+          <span
+            className={`docket__char-count ${
+              isNearLimit ? 'docket__char-count--near' : ''
+            }`}
+          >
+            {text.length}/{MAX_LENGTH}
+          </span>
+        </div>
 
         <textarea
           ref={textareaRef}
           id="confession-input"
           className={`docket__textarea ${error ? 'docket__textarea--error' : ''}`}
-          placeholder="Batao bhai, kya kaand kiya... (e.g. Maine job chhod di hai)"
+          placeholder="Batao bhai, zindagi mein kya kaand kiya... (e.g. Maine job chhod di hai)"
           value={text}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          maxLength={400}
+          maxLength={MAX_LENGTH}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'confession-error' : undefined}
         />
@@ -98,8 +116,9 @@ function ConfessionForm({ initialValue = '', onSubmit }) {
           </div>
         )}
 
-        <div className="prompts prompts--clean" aria-label="Try quick examples">
-          {QUICK_SAMPLES.map((sample) => (
+        <div className="prompts" aria-label="Try quick examples">
+          <span className="prompts__label">Try Karo:</span>
+          {SAMPLE_CONFESSIONS.slice(0, 3).map((sample) => (
             <button
               key={sample}
               type="button"
@@ -112,7 +131,9 @@ function ConfessionForm({ initialValue = '', onSubmit }) {
         </div>
 
         <button type="submit" className="btn-judge">
-          <span>SUNAO FAISLA</span>
+          <span className="btn-judge__dot" aria-hidden="true" />
+          <span>SUBMIT FOR JUDGEMENT • SUNAO FAISLA</span>
+          <span className="btn-judge__dot" aria-hidden="true" />
         </button>
       </div>
     </form>
