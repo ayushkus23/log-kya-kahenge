@@ -1,0 +1,485 @@
+/* =========================================================
+   LOG KYA KAHENGE? – Global Design Tokens & Base Styles
+   Palette: Light Cream, Yellow, Orange, Red & Ink Black
+   ========================================================= */
+
+:root {
+  /* Core palette */
+  --cream: #fff6e3;
+  --cream-soft: #fffaf0;
+  --paper: #fffdf8;
+  --yellow: #ffd426;
+  --yellow-soft: #ffe675;
+  --orange: #ff6b1a;
+  --red: #e62e2d;
+  --red-dark: #b91c1c;
+  --ink: #14110f;
+  --ink-muted: #4b433b;
+
+  /* Typography */
+  --font-display: 'Archivo Black', 'Impact', 'Arial Black', sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Borders & hard comic shadows */
+  --border-thick: 3px solid var(--ink);
+  --border-thin: 2px solid var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow-md: 7px 7px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+
+  /* Layout */
+  --max-width: 1120px;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--cream);
+  /* Subtle pure-CSS newsprint halftone dots */
+  background-image:
+    radial-gradient(rgba(20, 17, 15, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(255, 107, 26, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* Accessible screen-reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reusable container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+/* =========================================================
+   Shared Comic Stickers, Badges & Paper Tape
+   ========================================================= */
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-sm);
+  line-height: 1.1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sticker--yellow {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.sticker--orange {
+  background-color: var(--orange);
+  color: var(--ink);
+}
+
+.sticker--red {
+  background-color: var(--red);
+  color: var(--cream-soft);
+}
+
+.sticker--black {
+  background-color: var(--ink);
+  color: var(--yellow);
+}
+
+/* Shared character avatar tones */
+.log-item__avatar--yellow {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.log-item__avatar--orange {
+  background-color: var(--orange);
+  color: var(--ink);
+}
+
+.log-item__avatar--red {
+  background-color: var(--red);
+  color: var(--cream-soft);
+}
+
+.log-item__avatar--black {
+  background-color: var(--ink);
+  color: var(--yellow);
+}
+
+/* ErrorBoundary Fallback */
+.error-fallback {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.error-fallback__card {
+  max-width: 520px;
+  background-color: var(--paper);
+  border: var(--border-thick);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.error-fallback__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.error-fallback__desc {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.sticker--pill {
+  border-radius: 999px;
+}
+
+.sticker--tag {
+  border-radius: 6px;
+}
+
+/* Double-ring newspaper stamp */
+.sticker--stamp {
+  background-color: transparent;
+  color: var(--red);
+  border: 3px dashed var(--red);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+}
+
+/* Pure CSS starburst sticker */
+.starburst {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  user-select: none;
+}
+
+.starburst::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--red);
+  clip-path: polygon(
+    50% 0%,
+    61% 14%,
+    79% 6%,
+    78% 24%,
+    96% 27%,
+    85% 42%,
+    100% 56%,
+    82% 63%,
+    88% 82%,
+    69% 79%,
+    64% 97%,
+    49% 85%,
+    34% 97%,
+    29% 79%,
+    11% 82%,
+    17% 63%,
+    0% 55%,
+    14% 42%,
+    4% 27%,
+    22% 24%,
+    21% 6%,
+    39% 14%
+  );
+  animation: slow-spin 20s linear infinite;
+}
+
+.starburst__outline {
+  position: absolute;
+  inset: -4px;
+  background-color: var(--ink);
+  clip-path: polygon(
+    50% 0%,
+    61% 14%,
+    79% 6%,
+    78% 24%,
+    96% 27%,
+    85% 42%,
+    100% 56%,
+    82% 63%,
+    88% 82%,
+    69% 79%,
+    64% 97%,
+    49% 85%,
+    34% 97%,
+    29% 79%,
+    11% 82%,
+    17% 63%,
+    0% 55%,
+    14% 42%,
+    4% 27%,
+    22% 24%,
+    21% 6%,
+    39% 14%
+  );
+  animation: slow-spin 20s linear infinite;
+  z-index: 0;
+}
+
+.starburst::before {
+  z-index: 1;
+}
+
+.starburst__text {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+/* Pure CSS masking tape strip for clippings */
+.paper-tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 112px;
+  height: 26px;
+  background-color: rgba(255, 212, 38, 0.86);
+  border: 2px dashed rgba(20, 17, 15, 0.35);
+  box-shadow: 0 2px 0 rgba(20, 17, 15, 0.14);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Keyframe Animations
+   ========================================================= */
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--sticker-tilt, -6deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(calc(var(--sticker-tilt, -6deg) + 1.5deg));
+  }
+}
+
+@keyframes alert-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.75;
+  }
+}
+
+@keyframes shake-card {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-9px) rotate(-0.6deg);
+  }
+  36% {
+    transform: translateX(8px) rotate(0.6deg);
+  }
+  54% {
+    transform: translateX(-6px) rotate(-0.4deg);
+  }
+  72% {
+    transform: translateX(5px) rotate(0.3deg);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes message-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-22deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-10deg);
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes hazard-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 0;
+  }
+}
+
+@keyframes blip-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
