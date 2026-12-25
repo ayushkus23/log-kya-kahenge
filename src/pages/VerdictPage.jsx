@@ -6,6 +6,7 @@ import WhatsAppMockup from '../components/WhatsAppMockup.jsx';
 import RelativeVerdictCard from '../components/RelativeVerdictCard.jsx';
 import MemeCard from '../components/MemeCard.jsx';
 import SurvivalModePanel from '../components/SurvivalModePanel.jsx';
+import ShareMemeModal from '../components/ShareMemeModal.jsx';
 
 function VerdictPage({
   confession,
@@ -19,9 +20,32 @@ function VerdictPage({
     [confession, selectedCategory]
   );
 
+  const [heroIndex, setHeroIndex] = useState(0);
   const [survivalActive, setSurvivalActive] = useState(false);
   const [checkedTaskIds, setCheckedTaskIds] = useState([]);
   const [memeFilter, setMemeFilter] = useState('featured');
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareSelection, setShareSelection] = useState(null);
+
+  const activeHeroReply =
+    report.heroReplies[heroIndex % report.heroReplies.length];
+
+  const shareOptions = useMemo(() => {
+    const combined = [...report.heroReplies];
+    for (const v of report.verdicts) {
+      const exists = combined.some(
+        (item) => item.speaker === v.name && item.text === v.dialogue
+      );
+      if (!exists) {
+        combined.push({
+          speaker: v.name,
+          angle: v.badge,
+          text: v.dialogue,
+        });
+      }
+    }
+    return combined;
+  }, [report]);
 
   const riskReduction = report.survivalChecklist
     .filter((item) => checkedTaskIds.includes(item.id))
@@ -37,6 +61,11 @@ function VerdictPage({
         ? prev.filter((id) => id !== taskId)
         : [...prev, taskId]
     );
+  };
+
+  const handleOpenShare = (customOption) => {
+    setShareSelection(customOption || activeHeroReply);
+    setShareOpen(true);
   };
 
   const displayedMemes = useMemo(() => {
@@ -62,41 +91,72 @@ function VerdictPage({
   return (
     <div className={`verdict-page ${survivalActive ? 'verdict-page--survival' : ''}`}>
       <div className="container">
-        {/* 1. Situation Summary & Classification Banner */}
+        {/* 1. Situation Banner + Punchy #1 Reply Hero Box */}
         <header className="verdict-hero">
           <div className="verdict-hero__meta">
             <span className="sticker sticker--red sticker--pill">
-              MUQADMA {caseNumber} • FAISLA SUNAYA GAYA
+              MUQADMA {caseNumber} • FAISLA AA GAYA
             </span>
             <span className="sticker sticker--yellow sticker--tag">
-              TOPIC: {report.situation.topic.toUpperCase()}
+              {report.situation.topic.toUpperCase()} • {report.situation.situationType.toUpperCase()}
             </span>
           </div>
 
           <h1 className="verdict-hero__title">
-            KHAANDAAN SUPREME COURT KA ANTIM FAISLA.
+            RISHTEDAAR SENA KA SEEDHA JAWAB.
           </h1>
+
+          {/* Punchy 1-2 line featured reply + Share as Meme CTA */}
+          <div className="hero-reply-card">
+            <div className="hero-reply-card__top">
+              <span className="sticker sticker--black sticker--tag">
+                {activeHeroReply.speaker} • {activeHeroReply.angle}
+              </span>
+              <span className="hero-reply-card__user-echo">
+                Tumne kaha: &ldquo;{report.situation.cueSnippet}&rdquo;
+              </span>
+            </div>
+
+            <blockquote className="hero-reply-card__quote" key={heroIndex}>
+              {activeHeroReply.text}
+            </blockquote>
+
+            <div className="hero-reply-card__actions">
+              <button
+                type="button"
+                className="btn-action btn-action--primary btn-share-meme"
+                onClick={() => handleOpenShare(activeHeroReply)}
+              >
+                Share as Meme 📱
+              </button>
+
+              {report.heroReplies.length > 1 && (
+                <button
+                  type="button"
+                  className="btn-action btn-action--secondary"
+                  onClick={() =>
+                    setHeroIndex((prev) => (prev + 1) % report.heroReplies.length)
+                  }
+                >
+                  Ek Aur Taana Suno 🔄
+                </button>
+              )}
+            </div>
+          </div>
 
           <div className="situation-summary">
             <div className="situation-summary__badges">
               <span className="situation-pill">
-                <strong>Type:</strong> {report.situation.situationType}
-              </span>
-              <span className="situation-pill">
                 <strong>Emotion:</strong> {report.situation.emotionalContext}
               </span>
-            </div>
-
-            <p className="situation-summary__text">{report.situation.summary}</p>
-
-            <div className="situation-summary__conflict">
-              <strong>Asli Trigger / Main Conflict:</strong>{' '}
-              <span>{report.situation.mainConflict}</span>
+              <span className="situation-pill">
+                <strong>Conflict:</strong> {report.situation.mainConflict}
+              </span>
             </div>
           </div>
         </header>
 
-        {/* 2. Social Risk Score + 4. Believable Family WhatsApp Conversation */}
+        {/* 2. Social Risk Score + 4. Family WhatsApp Conversation */}
         <div className="verdict-top-grid">
           <SocialRiskMeter
             baseScore={report.riskScore}
@@ -118,7 +178,7 @@ function VerdictPage({
         <section className="verdicts-section" aria-label="Relevant relatives verdicts">
           <div className="section-divider">
             <span className="section-divider__text">
-              Is Case Ke Liye {report.verdicts.length} Relevant Rishtedaar Activate Hue
+              Is Case Ke Liye {report.verdicts.length} Relevant Rishtedaar Active Hue
             </span>
           </div>
 
@@ -126,20 +186,24 @@ function VerdictPage({
 
           <div className={`verdicts-grid ${relativeCountClass}`}>
             {report.verdicts.map((verdict) => (
-              <RelativeVerdictCard key={verdict.id} verdict={verdict} />
+              <RelativeVerdictCard
+                key={verdict.id}
+                verdict={verdict}
+                onShareMeme={handleOpenShare}
+              />
             ))}
           </div>
         </section>
 
-        {/* 6. One Memorable Final Punchline */}
+        {/* 6. Memorable Final Punchline */}
         <section className="final-punchline" aria-label="Final Court Punchline">
           <span className="sticker sticker--yellow sticker--tag">
-            COURT KA ANTIM PUNCHLINE
+            ANTIM TAANA
           </span>
           <p className="final-punchline__text">{report.finalPunchline}</p>
         </section>
 
-        {/* 7. Survival Mode with Context-Specific Comebacks */}
+        {/* 7. Survival Mode */}
         <SurvivalModePanel
           isActive={survivalActive}
           onToggle={() => setSurvivalActive((prev) => !prev)}
@@ -149,18 +213,18 @@ function VerdictPage({
           onToggleTask={handleToggleTask}
         />
 
-        {/* 5. Relevant Real Meme Image + 6-Category Browser */}
+        {/* 5. Real Meme Image Feed */}
         <section className="memes-section" aria-label="Family Reaction Memes">
           <div className="section-divider">
             <span className="section-divider__text">
-              Khaandaan Meme Feed • Asli Reaction Templates
+              Asli Meme Reaction Feed
             </span>
           </div>
 
           <div className="meme-feed-bar">
             <div className="meme-feed-bar__info">
               <span className="sticker sticker--black sticker--tag">
-                Matched Meme Category: {report.category.toUpperCase()}
+                Topic: {report.category.toUpperCase()}
               </span>
               <span className="meme-feed-bar__count">
                 Showing {displayedMemes.length} meme
@@ -251,6 +315,15 @@ function VerdictPage({
           </button>
         </div>
       </div>
+
+      <ShareMemeModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        userSituation={confession}
+        riskScore={effectiveScore}
+        options={shareOptions}
+        initialSelection={shareSelection}
+      />
     </div>
   );
 }

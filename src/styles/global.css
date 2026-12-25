@@ -1,23 +1,24 @@
 /* =========================================================
    LOG KYA KAHENGE? – Global Design Tokens & Base Styles
-   Palette: Light Cream, Yellow, Orange, Red & Ink Black
+   Palette: Vintage Cream, Mustard Yellow, Marigold & Deep Maroon
    ========================================================= */
 
 :root {
-  /* Core palette */
-  --cream: #fff6e3;
-  --cream-soft: #fffaf0;
-  --paper: #fffdf8;
-  --yellow: #ffd426;
-  --yellow-soft: #ffe675;
-  --orange: #ff6b1a;
-  --red: #e62e2d;
-  --red-dark: #b91c1c;
-  --ink: #14110f;
-  --ink-muted: #4b433b;
+  /* Retro Bollywood Poster Palette */
+  --cream: #fbf2db;
+  --cream-soft: #fff9eb;
+  --paper: #fffdf7;
+  --yellow: #f2b705;
+  --yellow-soft: #fbe082;
+  --orange: #df641b;
+  --red: #8c1428;
+  --red-dark: #5e0b19;
+  --ink: #171210;
+  --ink-muted: #52473e;
 
   /* Typography */
   --font-display: 'Archivo Black', 'Impact', 'Arial Black', sans-serif;
+  --font-poster: 'Rozha One', 'Fraunces', Georgia, serif;
   --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -469,6 +470,26 @@ button {
   50% {
     opacity: 0.35;
     transform: scale(0.75);
+  }
+}
+
+/* Funny "na-na-na" head-shake / tilt animation for buttons */
+@keyframes na-na-shake {
+  0%,
+  100% {
+    transform: translate(-2px, -2px) rotate(0deg);
+  }
+  20% {
+    transform: translate(-2px, -2px) rotate(-2.2deg);
+  }
+  40% {
+    transform: translate(-2px, -2px) rotate(2.2deg);
+  }
+  60% {
+    transform: translate(-2px, -2px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translate(-2px, -2px) rotate(1.5deg);
   }
 }
 

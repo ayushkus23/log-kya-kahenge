@@ -118,7 +118,7 @@ function InvestigationScreen({
               <span className="investigation__kicker">
                 {isComplete
                   ? 'Faisla Taiyaar Hai • Opening Verdict...'
-                  : `Step ${activeStepIndex + 1} of ${TOTAL_STEPS} • Jaanch Chalu`}
+                  : 'Rishtedaar soch rahe hain... 🤔'}
               </span>
 
               <div className="investigation__message-box">
@@ -142,8 +142,8 @@ function InvestigationScreen({
               <div className="progress-meta">
                 <span>
                   {isComplete
-                    ? 'Rishtedaar Bench Ready'
-                    : 'Screenshots Aur Taane Ikhatta Ho Rahe Hain'}
+                    ? 'Rishtedaar Sena Ready'
+                    : 'Rishtedaar Sena mein charcha chal rahi hai... ☕'}
                 </span>
                 <span className="progress-percent">{roundedProgress}%</span>
               </div>

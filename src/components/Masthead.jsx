@@ -15,7 +15,7 @@ function Masthead({ onLogoClick }) {
         <div className="container masthead__meta-inner">
           <span className="masthead__meta-left">ANK 01 • {todayLabel}</span>
           <span className="masthead__meta-center">
-            DAINIK KHAANDAAN PATRIKA • SABKI KHABAR, ZERO SHANTI
+            RISHTEDAAR SENA PATRIKA • SABKI KHABAR, ZERO SHANTI
           </span>
           <span className="masthead__meta-right">KEEMAT: TUMHARA CHAIN</span>
         </div>

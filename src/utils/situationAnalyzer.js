@@ -130,7 +130,7 @@ function detectSituationType(text) {
 
   // Decision cues (explicit life actions)
   if (
-    /\b(resign|resigned|quit|quitting|gap year|drop year|dropped out|moving out|moved out|shifted|switching jobs|starting a|started a|left my|leaving my|left the|rejected a rishta|rejecting a rishta|rejected an arranged|mana kar diya)\b/i.test(
+    /\b(resign|resigned|quit|quitting|gap year|drop year|dropped out|moving out|moved out|shifted|switching jobs|starting a|started a|start kiya|start ki|khola|left my|leaving my|left the|chhod di|chhodi|rejected a rishta|rejecting a rishta|rejected an arranged|mana kar diya)\b/i.test(
       lower
     )
   ) {
@@ -192,7 +192,7 @@ function detectScenarioKey(text, topic, situationType) {
   if (/\b(gap year|take a break|drop year|break le)\b/i.test(lower)) {
     return 'gap_year';
   }
-  if (/\b(resign|resigned|quit|quitting|job chhod|naukri chhod)\b/i.test(lower)) {
+  if (/\b(resign|resigned|quit|quitting|job chhod|job chhodi|naukri chhod|naukri chhodi|chhod di)\b/i.test(lower)) {
     return 'quit_job';
   }
   if (/\b(layoff|laid off|fired|job chali|retrenched)\b/i.test(lower)) {
@@ -204,7 +204,7 @@ function detectScenarioKey(text, topic, situationType) {
   ) {
     return 'salary_privacy';
   }
-  if (/\b(podcast|youtube|content|creator|startup|freelance|own business|side business)\b/i.test(lower)) {
+  if (/\b(podcast|youtube|content|creator|startup|freelance|business|own business|side business|start kiya)\b/i.test(lower)) {
     return 'unconventional_career';
   }
   if (/\b(promoted|promotion|hike|got a raise|placed|offer|crore)\b/i.test(lower) && situationType === 'Achievement') {
@@ -213,7 +213,7 @@ function detectScenarioKey(text, topic, situationType) {
   if (/(marks|percent|%|result|board|jee|neet|exam|cgpa)/i.test(lower)) {
     return situationType === 'Achievement' ? 'academic_achievement' : 'academic_setback';
   }
-  if (/\b(never marry|no marriage|do not want to get married|don't want to get married|prefer staying single|shaadi nahi|shadi nahi|childfree|no kids)\b/i.test(lower)) {
+  if (/\b(never marry|no marriage|do not want to get married|don't want to get married|prefer staying single|shaadi nahi|shadi nahi|shaadi nhi|shadi nhi|childfree|no kids)\b/i.test(lower)) {
     return 'anti_marriage_stance';
   }
   if (/\b(rishta|biodata|arranged)\b/i.test(lower) && /\b(reject|rejected|mana|no|cancel)\b/i.test(lower)) {
@@ -257,7 +257,7 @@ function buildMainConflict(topic, situationType, scenarioKey) {
     career_achievement:
       'Goalpost shifting — khushi manane ke 5 minute baad hi "ab plot kab?" aur "cousin toh US mein hai" shuru ho jaata hai.',
     academic_achievement:
-      'The 90% trap — ache marks pe bhi "bas 3% aur aa jaate" aur sharma ji ke bete se instant comparison.',
+      'The 90% trap — ache marks pe bhi "bas 3% aur aa jaate" aur pados wale uncle ke bete se instant comparison.',
     academic_setback:
       'Marks ko family reputation se jodna — phone aur neend ko villian bana ke instant lecture mode activate.',
     anti_marriage_stance:

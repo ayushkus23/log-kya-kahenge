@@ -589,10 +589,11 @@
 }
 
 .btn-judge:hover {
-  background-color: var(--orange);
+  background-color: var(--yellow);
   color: var(--ink);
   transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0 var(--ink);
+  animation: na-na-shake 0.44s ease-in-out;
 }
 
 .btn-judge:active {

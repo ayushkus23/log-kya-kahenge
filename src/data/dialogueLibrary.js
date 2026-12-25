@@ -1,122 +1,152 @@
-// PHASE 2, 3, 4: Character Profiles, Reddit-Inspired Scenario Templates & Hinglish Dialogue Library
+// PHASE 2, 3, 4: Character Profiles, Generic Funny Titles & Short Punchy Hinglish Dialogue Library
+// Zero specific surnames, zero caste/religion/community references — pure relatable family satire.
 
 export const CHARACTER_META = {
   bua: {
     id: 'bua',
     name: 'Bua Ji',
     initials: 'BJ',
-    role: 'Investigative Comparison Desk',
+    role: 'Taana & Comparison Desk',
     tone: 'red',
   },
   mamaji: {
     id: 'mamaji',
     name: 'Mamaji',
     initials: 'MJ',
-    role: 'Unsolicited Finance & Career Guru',
+    role: 'Unsolicited Advice CEO',
     tone: 'orange',
   },
   dadi: {
     id: 'dadi',
     name: 'Dadi Ji',
     initials: 'DJ',
-    role: 'Emotional & Traditional Caretaker',
+    role: 'Emotional Guilt-Trip Specialist',
     tone: 'yellow',
   },
   tauji: {
     id: 'tauji',
     name: 'Tau Ji',
     initials: 'TJ',
-    role: 'Khaandaan Reputation Authority',
+    role: 'Rishtedaar Sena Chief',
     tone: 'black',
   },
   aunty: {
     id: 'aunty',
     name: 'Pados Wali Aunty',
     initials: 'PA',
-    role: 'Balcony Gossip Bureau',
+    role: 'Colony Gossip Bureau',
     tone: 'red',
   },
   cousin: {
     id: 'cousin',
-    name: 'Cousin (Rohan)',
-    initials: 'CR',
+    name: 'Cousin',
+    initials: 'CZ',
     role: 'Sarcastic Reality Checker',
     tone: 'orange',
   },
 };
 
+// Non-boring fallback taana pool (used if no specific cue matches or anything falls back)
+export const FALLBACK_TAANAS = [
+  {
+    speaker: 'Bua Ji',
+    angle: 'Taana',
+    text: '“Humne toh bas bhale ke liye poocha tha beta — ab sach sunke bura lag gaya kya? 🙄”',
+  },
+  {
+    speaker: 'Mamaji',
+    angle: 'Comparison',
+    text: '“Pados wale uncle ka beta toh sab kuch time pe kar raha hai, tumhara plan abhi bhi loading pe hai?”',
+  },
+  {
+    speaker: 'Tau Ji',
+    angle: 'Pehle Hi Kaha Tha',
+    text: '“Hum toh pehle hi keh rahe the seedhe raaste chalo, par tumne suna kab hamari baat? 😤”',
+  },
+  {
+    speaker: 'Dadi Ji',
+    angle: 'Guilt-Trip',
+    text: '“Aajkal ke bachche apni marzi karte hain… hum buzurgon se kaun poochta hai beta!”',
+  },
+];
+
 export const SCENARIO_TEMPLATES = {
   career_achievement: {
     relatives: ['bua', 'mamaji', 'cousin'],
     reasonForSelection:
-      'Achievement sunte hi Bua Ji comparison nikaalengi, Mamaji tax/plot gyaan denge, aur Cousin family ka goalpost shift expose karega.',
+      'Promotion sunte hi Bua Ji comparison laayengi, Mamaji EMI gyaan denge, aur Cousin goalpost shift pakdega.',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Comparison',
+        text: '“Promotion badhiya hai beta, par pados wale uncle ka beta toh 2 saal pehle hi VP ban gaya tha! 🙄”',
+      },
+      {
+        speaker: 'Mamaji',
+        angle: 'Unsolicited Advice',
+        text: '“Salary badh gayi? Ab coffee mein mat udaana — kal se plot ya FD ki EMI shuru karo!”',
+      },
+      {
+        speaker: 'Cousin',
+        angle: 'Sarcasm',
+        text: '“Bhai 5 minute ki taali baj gayi, ab agle 5 minute mein ‘shaadi kab’ wala sawaal incoming hai 💅”',
+      },
+    ],
     dialogues: {
       bua: {
         badge: 'GOALPOST SHIFT',
         dialogue:
-          '“Bahut badhiya beta, sunkar dil khush hua! Waise yeh salary fixed hai ya variable… aur abhi toh US/onsite wale options bhi dekh rahe hoge na?”',
-        tag: 'Next question: Exact CTC please',
+          '“Promotion toh theek hai beta, par pados wale uncle ka beta toh 2 saal pehle hi VP ban gaya tha! 🙄”',
+        tag: 'Next question: Exact CTC?',
       },
       mamaji: {
-        badge: 'TAX & PLOT GYAAN',
+        badge: 'EMI GYAAN',
         dialogue:
-          '“Congrats beta! Ab yeh paisa rent aur coffee mein mat udaana — agle mahine se ek flat ya plot ki EMI chalu kar do, tabhi asli settlement maani jaati hai.”',
-        tag: 'Unsolicited investment plan',
+          '“Salary badhi hai toh show-off mat karna — kal se plot ki EMI chalu karo, tabhi settlement maani jaati hai!”',
+        tag: 'Unsolicited finance plan',
       },
       cousin: {
-        badge: 'HYPOCRISY CHECK',
+        badge: 'REALITY CHECK',
         dialogue:
-          '“Bro 10 minute pehle sab proud the, ab Bua pooch rahi hain ‘Google kab ja rahe ho’. Enjoy the 4-minute applause before the next target drops.”',
-        tag: 'Realest sibling note',
+          '“Bhai 4 minute ki tareef enjoy kar le, abhi Bua ‘toh shaadi kab?’ bolke mood reset karne wali hain 💅”',
+        tag: 'Certified sibling warning',
       },
     },
     whatsapp: [
-      { sender: 'cousin', text: 'Guys good news! Party banti hai aaj toh 🎉' },
-      {
-        sender: 'bua',
-        text: 'Mubarak ho beta!! Waise company kaunsi hai aur WFH hai ya proper office?',
-      },
-      {
-        sender: 'mamaji',
-        text: 'Shabaash! Ab tax bachane ke liye mujhe call karna shaam ko, galat jagah paisa mat phansana.',
-      },
-      {
-        sender: 'bua',
-        text: 'Haan aur ab jab sab settle ho gaya hai toh shaadi ke baare mein bhi soch hi sakte ho 😊',
-      },
+      { sender: 'cousin', text: 'Guys good news! Mithai mangwao aaj toh 🎉' },
+      { sender: 'bua', text: 'Mubarak ho beta!! Waise exact hike kitna mila aur abroad kab ja rahe ho?' },
+      { sender: 'mamaji', text: 'Shabaash! Ab tax aur investment plan ke liye shaam ko call karna.' },
     ],
     quickReplies: [
       {
         id: 'humble',
-        userLabel: 'Bas sab aapki dua hai 🙏',
-        userMessage: 'Bas sab aap logon ki dua hai, chhota sa milestone hai.',
+        userLabel: 'Bas chhota sa milestone hai 🙏',
+        userMessage: 'Bas sabki dua hai, chhota sa step hai abhi.',
         replySender: 'mamaji',
-        replyText:
-          '“Dua toh hai hi, par mere bataye hue mutual fund mein SIP shuru kar do toh double dua lagegi.”',
+        replyText: '“Chhota step nahi, ab agle 6 mahine mein double jump maarna hai!”',
       },
       {
         id: 'treat',
-        userLabel: 'Chalo sabko mithai khilata hoon!',
-        userMessage: 'Sabke liye kaju katli aayi hai ghar pe!',
+        userLabel: 'Chalo sabko kaju katli khilata hoon!',
+        userMessage: 'Sabke liye mithai bhej raha hoon ghar pe!',
         replySender: 'cousin',
-        replyText:
-          '“Smart move bro, sabka muh meetha karwa ke taane 2 ghante delay kar diye 😂”',
+        replyText: '“Smart move bro, mithai se taane 2 ghante delay kar diye 😂”',
       },
     ],
     finalPunchline:
-      'Indian families mein success ki expiry date 12 minute hoti hai — uske baad seedha “ab aage kya?” shuru ho jaata hai.',
+      'Desi families mein success ki expiry date 10 minute hoti hai — uske baad seedha “ab aage kya?” shuru ho jaata hai.',
     comebacks: [
       {
         strategy: 'Tactical Underreport',
-        text: '“Bas dal-roti nikal jaati hai ji, aajkal mehangai mein kya hi bachta hai!”',
+        text: '“Bas dal-roti chal jaati hai ji, mehangai mein kya hi bachta hai!”',
       },
       {
         strategy: 'Grey Rock',
-        text: '“Company ki policy mein package share karna mana hai, HR ka rule hai.”',
+        text: '“HR policy ke hisaab se exact figures share karna mana hai.”',
       },
       {
         strategy: 'Topic Flip',
-        text: '“Mera chhodo, aap batao aapke bete ka naya promotion kab aa raha hai?”',
+        text: '“Mera chhodo, aap batao aapke bete ka naya package kab lag raha hai?”',
       },
     ],
   },
@@ -124,70 +154,68 @@ export const SCENARIO_TEMPLATES = {
   academic_achievement: {
     relatives: ['bua', 'dadi', 'cousin'],
     reasonForSelection:
-      'Marks sunte hi Bua Ji 2% aur maangengi, Dadi sweet tension lengi, aur Cousin Sharma-ji comparison pe roast maarega.',
+      'Ache marks pe Bua Ji 3% aur maangengi, Dadi emotional care dikhayengi, aur Cousin comparison expose karega.',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Comparison',
+        text: '“Itne ache marks aaye hain? Bas 3% aur aa jaate toh colony topper ban jaate beta! 🙄”',
+      },
+      {
+        speaker: 'Dadi Ji',
+        angle: 'Guilt-Trip Care',
+        text: '“First aaye ho par shakal dekho kitni utri hui hai — aaj besan ke laddoo kha ke hi sona!”',
+      },
+      {
+        speaker: 'Cousin',
+        angle: 'Sarcasm',
+        text: '“90+ laake bhi ghar pe aisa lag raha hai jaise grace marks se pass hue hon 💀”',
+      },
+    ],
     dialogues: {
       bua: {
-        badge: 'THE 2% GAP',
+        badge: 'THE 3% GAP',
         dialogue:
-          '“Wah beta, itne ache marks aaye hain! Bas 2–3 percent aur aa jaate toh woh top government college bhi mil jaata na… koi baat nahi, agli baar sahi.”',
-        tag: 'Comparing with neighbour topper',
+          '“Wah beta, bahut badhiya! Bas 3% aur aa jaate toh pados wale uncle ke bete jitne ho jaate na 🙄”',
+        tag: 'Never quite enough',
       },
       dadi: {
         badge: 'SWEET WORRY',
         dialogue:
-          '“Mera bachha first aaya hai! Par beta result ke chakkar mein chehra kitna utar gaya hai, aaj shaam ko besan ke laddoo kha ke hi sona.”',
+          '“Mera bachha pass ho gaya! Par padhai mein itna patla ho gaya hai, aaj double ghee ke paranthe khaana!”',
         tag: 'Celebration = Force-feeding',
       },
       cousin: {
         badge: 'REALITY CHECK',
         dialogue:
-          '“90+ laake bhi ghar mein aisa lag raha hai jaise grace marks se pass hua ho. Bhai tu party kar, main tera percentile fake karke apni izzat bacha raha hoon.”',
-        tag: 'Certified sibling sarcasm',
+          '“90+ laake bhi ghar pe aisa sannata hai jaise fail ho gaya ho — bhai tu apna celebration khud kar le 💅”',
+        tag: 'Sibling truth',
       },
     },
     whatsapp: [
-      { sender: 'dadi', text: 'Bhagwan ka lakh shukar hai! Mera bachha bahut mehnat karta hai ❤️' },
-      {
-        sender: 'bua',
-        text: 'Congratulations!! Waise Verma ji ke bete ke kitne aaye is baar? Sunne mein aaya 98% hai?',
-      },
-      {
-        sender: 'cousin',
-        text: 'Bua aapka calculator kharab hai kya, iske marks already top 5% mein hain 💀',
-      },
+      { sender: 'dadi', text: 'Bhagwan ka shukar hai! Mera bachha bahut mehnat karta hai ❤️' },
+      { sender: 'bua', text: 'Congrats beta! Waise colony topper ke kitne aaye is baar? 98% suna hai?' },
+      { sender: 'cousin', text: 'Bua aapka calculator kharab hai kya, iske marks already top 5% mein hain 🙄' },
     ],
     quickReplies: [
       {
-        id: 'verma',
-        userLabel: 'Verma ji ka beta alag board se hai',
-        userMessage: 'Bua, unka paper aur hamara difficulty level alag tha!',
+        id: 'tough',
+        userLabel: 'Board aur marking alag thi Bua Ji',
+        userMessage: 'Is baar paper bahut tough tha, cutoff clear ho gaya!',
         replySender: 'bua',
-        replyText:
-          '“Haan beta, sab apne hisaab se bolte hain. Tum bas entrance pe dhyan do ab.”',
-      },
-      {
-        id: 'laddoo',
-        userLabel: 'Dadi aapke laddoo best hain ❤️',
-        userMessage: 'Thanks Dadi! Shaam ko aapke haath ke laddoo hi khaunga.',
-        replySender: 'dadi',
-        replyText:
-          '“Jeete raho beta! Ek dabba pados mein bhi bhijwa dena, unhe bhi pata chale.”',
+        replyText: '“Haan beta sab aisa hi bolte hain, ab entrance pe focus karo.”',
       },
     ],
     finalPunchline:
-      'Chahe 94% aaye ya 99%, Indian relatives ke liye “bas thoda sa aur” hamesha pending rehta hai.',
+      'Chahe 94% aaye ya 98%, Rishtedaar Sena ke liye “bas thoda sa aur” hamesha baaki rehta hai.',
     comebacks: [
       {
         strategy: 'Polite Deflect',
-        text: '“Cutoff clear ho gaya hai ji, ab bas aage ke skills pe focus hai.”',
+        text: '“Cutoff aaram se clear hai ji, ab next entrance pe focus hai.”',
       },
       {
         strategy: 'Reverse Card',
-        text: '“Haan Bua, aapke zamane mein toh 60% pe bhi gold medal milta tha na?”',
-      },
-      {
-        strategy: 'Grey Rock',
-        text: '“Sab bhagwaan aur mehnat se ho gaya, ab agle semester ki taiyari hai.”',
+        text: '“Haan Bua, aapke time pe toh 60% pe bhi mithai batti thi na?”',
       },
     ],
   },
@@ -195,67 +223,70 @@ export const SCENARIO_TEMPLATES = {
   academic_setback: {
     relatives: ['mamaji', 'tauji', 'dadi', 'cousin'],
     reasonForSelection:
-      'Exam setback mein Tau Ji phone ko dosh denge, Mamaji alternate exam syllabus bhejenge, Dadi dilasa dengi, aur Cousin stand lega.',
+      'Exam setback pe Tau Ji phone ko dosh denge, Mamaji backup exam bhejenge, Dadi dilasa dengi, aur Cousin saath khada rahega.',
+    heroReplies: [
+      {
+        speaker: 'Tau Ji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Hum toh pehle hi keh rahe the raat bhar phone chalane se yahi hoga — par tumne suna kab hamari baat? 😤”',
+      },
+      {
+        speaker: 'Mamaji',
+        angle: 'Unsolicited Advice',
+        text: '“Koi nahi beta, ek exam se kya hota hai — maine 5 government job ke form bheje hain, bhar do!”',
+      },
+      {
+        speaker: 'Dadi Ji',
+        angle: 'Emotional Shield',
+        text: '“Sab chup ho jaao! Mera bachha machine thodi hai jo har baar first aaye? Kal phir try kar beta.”',
+      },
+    ],
     dialogues: {
       tauji: {
         badge: 'PHONE IS VILLAIN',
         dialogue:
-          '“Main toh pehle se keh raha tha — yeh raat ko 1 baje tak screen dekhne se dimaag thak jaata hai. Ek hafte phone side rakh ke dekho, sab track pe aayega.”',
+          '“Hum toh pehle hi keh rahe the raat ko phone chhodo, par tumne suna kab hamari baat? 😤”',
         tag: 'Diagnosis: Too much mobile',
       },
       mamaji: {
-        badge: 'PLAN B SYNDROME',
+        badge: 'PLAN B OVERLOAD',
         dialogue:
-          '“Koi baat nahi, ek exam se life khatam nahi hoti. Par ab private college mein paisa waste mat karo — ek kaam karo, bank PO aur SSC dono ke form bhar do.”',
-        tag: 'Unsolicited career pivot',
+          '“Koi baat nahi! Par ab private line chhodo — bank aur sarkari exam ke 6 form bheje hain, woh bhar do.”',
+        tag: 'Instant career redirect',
       },
       dadi: {
         badge: 'SOFT SHIELD',
         dialogue:
-          '“Sab chup ho jaao! Mera bachha machine thodi hai jo har baar first aaye? Tu tension mat le beta, garam doodh pi aur kal phir koshish kar.”',
-        tag: 'Unexpectedly wholesome',
+          '“Mera bachha machine thodi hai jo har baar top kare? Tension mat le, garam doodh pi aur kal phir lag ja!”',
+        tag: 'Wholesome Dadi shield',
       },
       cousin: {
         badge: 'SOLIDARITY',
         dialogue:
-          '“Bro inke lectures mute kar, 2 saal baad kisi ko teri marksheet ka colour bhi yaad nahi hoga. Chal momos khaane chalte hain.”',
-        tag: 'Emergency mental rescue',
+          '“Bro inke lectures mute kar — 2 saal baad kisi ko teri marksheet ka colour bhi yaad nahi hoga 💅”',
+        tag: 'Moral rescue',
       },
     },
     whatsapp: [
-      { sender: 'tauji', text: 'Result dekha. Is baar thodi laaparwahi toh hui hai, maanna padega.' },
-      { sender: 'mamaji', text: 'Maine 4 alternative career options ki PDF bheji hai, shaam ko padh lena.' },
-      { sender: 'dadi', text: 'Koi bachhe pe pressure mat daalo! Sab theek kar lega mera pota/poti.' },
-      { sender: 'cousin', text: 'Dadi carrying the whole family emotional intelligence right now 🙌' },
+      { sender: 'tauji', text: 'Result dekha. Phone aur neend kam karo, tabhi number aayenge.' },
+      { sender: 'mamaji', text: '4 backup exam links bheje hain, shaam ko dekh lena.' },
+      { sender: 'dadi', text: 'Koi bachhe pe pressure mat daalo! Sab theek karega mera bachha.' },
     ],
     quickReplies: [
       {
         id: 'plan',
         userLabel: 'Next attempt ka plan ready hai',
-        userMessage: 'Haan, galti samajh aa gayi hai — next attempt mein improve karunga.',
+        userMessage: 'Galti samajh aa gayi hai, next attempt mein improve karunga.',
         replySender: 'tauji',
-        replyText:
-          '“Good. Baat kam aur timetable follow zyaada. Hum sab tumhare saath hain.”',
-      },
-      {
-        id: 'momos',
-        userLabel: 'Dadi best hain, baaki log chill karo',
-        userMessage: 'Thanks Dadi ❤️ baaki gyaan abhi hold pe rakho please.',
-        replySender: 'mamaji',
-        replyText:
-          '“Hum toh tumhare bhale ke liye hi bolte hain beta, jab samajh aaye tab call kar lena.”',
+        replyText: '“Good. Timetable follow karo, hum sab saath hain.”',
       },
     ],
     finalPunchline:
-      'Ek paper kharab hone pe 4 log tumhe UPSC se lekar MBA tak ke 12 backup plan samjhane aa jaate hain.',
+      'Ek paper kharab hone pe 4 log tumhe bina maange 12 naye career plans samjhane aa jaate hain.',
     comebacks: [
       {
         strategy: 'Calm Boundary',
-        text: '“Maine apna review kar liya hai, next attempt ki strategy clear hai.”',
-      },
-      {
-        strategy: 'Cousin Shield',
-        text: '“Ek exam se capacity decide nahi hoti, kaafi toppers bhi second try mein nikle hain.”',
+        text: '“Maine mistake analyze kar li hai, next attempt ka plan clear hai.”',
       },
       {
         strategy: 'Grey Rock',
@@ -267,71 +298,75 @@ export const SCENARIO_TEMPLATES = {
   quit_job: {
     relatives: ['mamaji', 'tauji', 'bua', 'cousin'],
     reasonForSelection:
-      'Bina backup resign karne par Mamaji EMI ginwayenge, Tau Ji security ki baat karenge, Bua reason khodengi, aur Cousin mental peace support karega.',
+      'Naukri chhodne par Mamaji padosi comparison laayenge, Tau Ji stability lecture denge, Bua reason khodengi, aur Cousin peace support karega.',
+    heroReplies: [
+      {
+        speaker: 'Mamaji',
+        angle: 'Comparison',
+        text: '“Arre beta, pados wale uncle ka beta toh CEO ban gaya, tum naukri hi chhod rahe ho? 🙄”',
+      },
+      {
+        speaker: 'Tau Ji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Hum toh pehle hi keh rahe the stable job mat chhodo — bina parachute ke koodna koi bahaduri hai? 😤”',
+      },
+      {
+        speaker: 'Bua Ji',
+        angle: 'Taana',
+        text: '“Achi khaasi salary chhod ke ghar baith gaye? Ab log kya kahenge beta!”',
+      },
+    ],
     dialogues: {
       mamaji: {
-        badge: 'NO BACKUP PANIC',
+        badge: 'PADOSI COMPARISON',
         dialogue:
-          '“Beta, gussa mein resign nahi karte! Pehle dusra offer haath mein hona chahiye — bina parachute ke koodna bravery nahi, risk hota hai.”',
-        tag: 'Financial anxiety triggered',
-      },
-      bua: {
-        badge: 'INVESTIGATION MODE',
-        dialogue:
-          '“Achha toh boss se kuch bigad gayi kya, ya company hi band ho rahi thi? Achi-khaasi MNC job toh koi aise hi nahi chhodta na…”',
-        tag: 'Hunting for hidden drama',
+          '“Arre beta, pados wale uncle ka beta toh CEO ban gaya, tum naukri hi chhod rahe ho? 🙄”',
+        tag: 'Instant comparison sting',
       },
       tauji: {
-        badge: 'STABILITY CHECK',
+        badge: 'PEHLE HI KAHA THA',
         dialogue:
-          '“Dekho kaam har jagah mushkil hota hai. Aajkal market tight hai — jab tak naya lag na jaaye, ghar mein sabko chinta toh rahegi hi.”',
-        tag: 'Practical pressure',
+          '“Hum toh keh rahe the bina dusre offer ke resign mat karo — par tumne suna kab hamari baat? 😤”',
+        tag: 'Security panic',
+      },
+      bua: {
+        badge: 'CURIOUS TAANA',
+        dialogue:
+          '“Boss se jhagda hua ya khud hi mann bhar gaya? Achi-khaasi MNC job koi aise hi chhodta hai kya!”',
+        tag: 'Hunting for masala',
       },
       cousin: {
-        badge: 'REAL SUPPORT',
+        badge: 'MENTAL PEACE',
         dialogue:
-          '“Toxic boss se mental peace bachana elders ko samajh nahi aayega kyunki unhone 35 saal ek hi desk pe nikale hain. Proud of you, par LinkedIn update rakhna.”',
-        tag: 'Modern perspective',
+          '“Toxic boss se bhaagna inko samajh nahi aayega bro — tu chill kar aur 2 din relatives ke calls mute rakh 💅”',
+        tag: 'Real sibling support',
       },
     },
     whatsapp: [
-      { sender: 'bua', text: 'Suna hai job chhod di? Sab theek toh hai na? Kisi ne kuch bola kya office mein?' },
-      { sender: 'mamaji', text: 'Notice period mein hi 10 jagah apply kar do, gap mat aane dena CV mein!' },
-      { sender: 'tauji', text: 'Acha decision hai ya jaldi-baazi — yeh agle 2 mahine mein pata chalega.' },
-      { sender: 'cousin', text: 'Let them breathe guys, toxic job mein rehne se acha break lena hai.' },
+      { sender: 'bua', text: 'Suna hai job chhod di? Sab theek toh hai na? Kya hua office mein?' },
+      { sender: 'mamaji', text: 'Pados wale uncle ka beta dekho kitna stable hai — turant dusri jagah apply karo!' },
+      { sender: 'tauji', text: 'Ghar baithne se pehle humse ek baar pooch toh liya hota.' },
+      { sender: 'cousin', text: 'Let them breathe guys, mental peace bhi koi cheez hoti hai 🙄' },
     ],
     quickReplies: [
       {
         id: 'interviews',
-        userLabel: 'Interviews already line up hain',
-        userMessage: 'Tension mat lo, 2-3 interviews already chal rahe hain.',
+        userLabel: 'Interviews already chal rahe hain!',
+        userMessage: 'Tension mat lo, 3 interviews already pipeline mein hain.',
         replySender: 'mamaji',
-        replyText:
-          '“Chalo yeh sunke thoda sukoon mila! Offer letter aaye toh pehle mujhe dikhana.”',
-      },
-      {
-        id: 'mental',
-        userLabel: 'Mental health bhi zaroori hai',
-        userMessage: 'Work environment bahut toxic tha, health pehle aati hai.',
-        replySender: 'bua',
-        replyText:
-          '“Haan beta aajkal stress bahut badh gaya hai, par naya job jaldi mil jaaye bas yahi prarthana hai.”',
+        replyText: '“Chalo yeh sunke thoda chain mila — offer aaye toh pehle dikhana!”',
       },
     ],
     finalPunchline:
-      'Gharwalon ke hisaab se toxic job bhi “kam se kam 1 tarikh ko salary toh aati thi” category mein aati hai.',
+      'Rishtedaar Sena ke hisaab se toxic job bhi “kam se kam 1 tarikh ko salary toh aati thi” category mein aati hai.',
     comebacks: [
       {
         strategy: 'Confident Reassure',
-        text: '“Maine savings aur interviews plan karke hi step liya hai, tension ki baat nahi.”',
-      },
-      {
-        strategy: 'Grey Rock',
-        text: '“Better opportunity ke liye switch kar raha hoon, upgrade chal raha hai.”',
+        text: '“Better offer aur mental peace ke liye switch kar raha hoon, savings sorted hain.”',
       },
       {
         strategy: 'Reverse Card',
-        text: '“Aap batao aapke time pe toh ek hi company mein 30 saal lag jaate the, aajkal switch normal hai.”',
+        text: '“Aajkal ek company mein 30 saal koi nahi baithta Mamaji, switch se hi growth hoti hai!”',
       },
     ],
   },
@@ -339,70 +374,69 @@ export const SCENARIO_TEMPLATES = {
   gap_year: {
     relatives: ['mamaji', 'tauji', 'bua', 'dadi'],
     reasonForSelection:
-      'Gap year sunte hi elders ko "wasted year" aur shaadi timeline ki chinta lag jaati hai.',
+      'Gap year sunte hi Rishtedaar Sena ko career gap aur shaadi timeline ki chinta lag jaati hai.',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Guilt-Trip',
+        text: '“Ek saal ghar baith ke kya karoge beta? Tumhare saath wale toh sab settle ho jayenge! 🙄”',
+      },
+      {
+        speaker: 'Tau Ji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Aajkal ‘break’ ka fashion chal gaya hai — humare time mein toh bina ruke kaam karte the! 😤”',
+      },
+    ],
     dialogues: {
       bua: {
-        badge: 'YEAR COUNTDOWN',
+        badge: 'CLOCK TICKING',
         dialogue:
-          '“Ek saal ghar baith ke kya karoge beta? Tumhare saath wale toh sab aage nikal jayenge, phir shaadi ke time log poochenge ek saal kya kiya.”',
+          '“Ek saal ghar baithoge toh log kya kahenge? Tumhare saath wale toh sab aage nikal jayenge! 🙄”',
         tag: 'Timeline anxiety',
       },
       mamaji: {
-        badge: 'RESUME GAP FEAR',
+        badge: 'CV GAP FEAR',
         dialogue:
-          '“Corporate mein 1 saal ka gap HR ko pasand nahi aata. Kam se kam saath mein koi diploma ya certificate toh kar lo taaki khali na dikhe.”',
+          '“HR ko 1 saal ka gap pasand nahi aata beta — kam se kam koi certificate toh saath mein kar lo!”',
         tag: 'LinkedIn panic',
       },
       tauji: {
-        badge: 'ROUTINE CONCERN',
+        badge: 'DISCIPLINE LECTURE',
         dialogue:
-          '“Break lena hai toh 15 din ghoom aao, poora saal ghar baithne se aadat kharab hoti hai. Ek proper target set karke hi rukna.”',
-        tag: 'Discipline lecture',
+          '“15 din ghoom aao par poora saal break? Bina daily target ke aadat kharab ho jayegi 😤”',
+        tag: 'Strict routine order',
       },
       dadi: {
         badge: 'WARM CARE',
         dialogue:
-          '“Chalo koi baat nahi, ek saal ghar ka taja khana toh khayega! Bas din bhar kamre mein band mat rehna, shaam ko dhoop mein baitha kar.”',
-        tag: 'Dadi being Dadi',
+          '“Chalo koi nahi, ek saal ghar ka taja khana toh khayega — bas din bhar kamre mein band mat rehna!”',
+        tag: 'Dadi comfort',
       },
     },
     whatsapp: [
-      { sender: 'bua', text: 'Gap year matlab exactly kya hota hai? Chutti le rahe hain kya 1 saal ki?' },
-      { sender: 'mamaji', text: 'Maine ek online certification link bheja hai, gap mein kam se kam yeh kar lo.' },
-      { sender: 'dadi', text: 'Bahut thak gaya hoga bechara, thoda aaram karne do usse!' },
+      { sender: 'bua', text: 'Gap year matlab poora saal chutti pe rehna hota hai kya?' },
+      { sender: 'mamaji', text: 'Maine ek online course bheja hai, gap mein kam se kam yeh kar lo.' },
+      { sender: 'dadi', text: 'Thak gaya hoga bachha, thoda aaram karne do!' },
     ],
     quickReplies: [
       {
-        id: 'upskill',
-        userLabel: 'Skill upgrade + prep ke liye break hai',
-        userMessage: 'Khali nahi baithunga, proper prep aur upskilling ka plan hai.',
+        id: 'prep',
+        userLabel: 'Focused prep ke liye break hai!',
+        userMessage: 'Timepass nahi, proper prep aur skill upgrade ka roadmap ready hai.',
         replySender: 'tauji',
-        replyText:
-          '“Agar proper roadmap hai toh theek hai. Bas mahine-mahine ka check rakho.”',
-      },
-      {
-        id: 'dadi_win',
-        userLabel: 'Dadi samajh gayi ❤️',
-        userMessage: 'Sirf Dadi samajhti hain ghar mein!',
-        replySender: 'bua',
-        replyText:
-          '“Hum bhi samajhte hain beta, bas duniya badi tez hai isliye bol rahe hain.”',
+        replyText: '“Proper plan hai toh theek hai, bas mahine ka hisaab rakhna.”',
       },
     ],
     finalPunchline:
-      'Tum isko “mental reset aur clarity” bolte ho, rishtedaar isko “ek saal barbaad” naam dete hain.',
+      'Tum isko “clarity aur mental reset” bolte ho, rishtedaar isko “ek saal barbaad” naam dete hain.',
     comebacks: [
       {
         strategy: 'Reframe as Prep',
-        text: '“Gap nahi hai ji, focused preparation aur portfolio building ka time hai.”',
+        text: '“Gap nahi hai ji, dedicated exam aur portfolio prep chal rahi hai.”',
       },
       {
         strategy: 'Grey Rock',
-        text: '“Ek structured 6-month plan pe kaam chal raha hai, result ke baad batata hoon.”',
-      },
-      {
-        strategy: 'Polite Deflect',
-        text: '“Aajkal sab top log 1 saal career break leke double jump maarte hain.”',
+        text: '“6-month structured plan pe kaam chal raha hai, result ke baad batata hoon.”',
       },
     ],
   },
@@ -410,120 +444,138 @@ export const SCENARIO_TEMPLATES = {
   layoff: {
     relatives: ['mamaji', 'dadi', 'cousin'],
     reasonForSelection:
-      'Layoff mein unnecessary gossip villains ko chhod ke sirf relevant advisors (Mamaji), emotional support (Dadi), aur honest Cousin active hote hain.',
+      'Layoff mein unnecessary taana chhod ke Mamaji advice, Dadi support, aur Cousin practical hack dete hain.',
+    heroReplies: [
+      {
+        speaker: 'Mamaji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Isliye kehte the private chhod ke sarkari ya stable kaam karo — khair CV bhejo, dekhta hoon.”',
+      },
+      {
+        speaker: 'Cousin',
+        angle: 'Survival Hack',
+        text: '“Bro company ne cost-cutting ki hai, teri galti nahi — bas Bua ko mat batana warna sympathy lecture shuru ho jayega 💅”',
+      },
+    ],
     dialogues: {
       mamaji: {
-        badge: 'MARKET ANALYST',
+        badge: 'STABILITY LECTURE',
         dialogue:
-          '“Aajkal IT/private mein yahi problem hai — isliye toh hum government sector ya stable business ki baat karte hain. Apna CV bhejo, main 2 contacts ko forward karta hoon.”',
+          '“Private sector mein yahi risk hota hai beta — khair ghabrao mat, apna resume bhejo main 2 contacts mein dekhta hoon.”',
         tag: 'Half lecture, half help',
       },
       dadi: {
         badge: 'PURE COMFORT',
         dialogue:
-          '“Naukri toh aaj gayi hai, kal dusri lag jayegi beta. Apna dil chhota mat kar, jab tak ghar hai tujhe kisi cheez ki kami nahi aane denge.”',
-        tag: 'Zero judgement from Dadi',
+          '“Naukri aaj gayi toh kal dusri mil jayegi beta — apna dil chhota mat kar, ghar mein sab saath hain.”',
+        tag: 'Zero judgement',
       },
       cousin: {
-        badge: 'NO BS BACKUP',
+        badge: 'REAL BACKUP',
         dialogue:
-          '“Bhai company ka stock bachane ke liye layoff hua hai, teri galti nahi hai. Gharwalon ko ‘project end hua’ bol de taaki unnecessary panic na ho.”',
-        tag: 'Solid survival hack',
+          '“Company ki restructuring thi bro, teri galti nahi! Bua ko sirf ‘project switch ho raha hai’ bol dena 💅”',
+        tag: 'Smart privacy hack',
       },
     },
     whatsapp: [
-      { sender: 'dadi', text: 'Bilkul ghabrana mat beta, sabke saath ups and downs aate hain ❤️' },
-      { sender: 'mamaji', text: 'Resume update karke bhejo mujhe, main apne circle mein dekhta hoon.' },
-      { sender: 'cousin', text: 'Bhai mera referral link le le, kal hi apply kar de 3 openings hain.' },
+      { sender: 'dadi', text: 'Bilkul ghabrana mat beta, sabke saath ups-downs aate hain ❤️' },
+      { sender: 'mamaji', text: 'Resume update karke bhejo, main apne circle mein forward karta hoon.' },
+      { sender: 'cousin', text: 'Mera referral link le le bhai, kal hi apply kar de!' },
     ],
     quickReplies: [
       {
         id: 'thanks',
-        userLabel: 'Thanks guys, resume bhej raha hoon',
+        userLabel: 'Thanks, updated CV bhej raha hoon',
         userMessage: 'Thanks Dadi aur Mamaji, updated CV shaam tak bhejta hoon.',
         replySender: 'mamaji',
-        replyText:
-          '“Bilkul, bas roz 10 applications daalte raho. Jaldi ho jayega.”',
+        replyText: '“Bilkul, roz apply karte raho — jaldi set ho jayega.”',
       },
     ],
     finalPunchline:
-      'Jab global economy crash hoti hai tab bhi relatives poochte hain: “Waise tumne kuch bola tha kya manager ko?”',
+      'Global market crash ho tab bhi relatives poochte hain: “Waise tumne manager ko kuch ulta toh nahi bola tha?”',
     comebacks: [
       {
         strategy: 'Corporate Spin',
-        text: '“Poori team restructure hui hai, 3 months severance + naye offers dekh raha hoon.”',
+        text: '“Team restructure hui hai with severance — naye interviews already schedule ho rahe hain.”',
       },
       {
         strategy: 'Grey Rock',
-        text: '“Notice/transition period chal raha hai, naye interviews scheduled hain.”',
+        text: '“Transition phase chal raha hai, kuch achi companies se baat chal rahi hai.”',
       },
     ],
   },
 
   unconventional_career: {
-    relatives: ['mamaji', 'tauji', 'dadi', 'cousin'],
+    relatives: ['tauji', 'mamaji', 'dadi', 'cousin'],
     reasonForSelection:
-      'Creator/startup/freelance path pe Mamaji income model poochenge, Tau Ji stability, Dadi sweetly confuse hongi, aur Cousin support karega.',
-    dialogues: {
-      mamaji: {
-        badge: 'REVENUE AUDIT',
-        dialogue:
-          '“Yeh podcast aur content creation shauk ke liye badhiya hai beta, par isse har mahine regular paisa kaise aata hai? Ek steady side job toh rakho.”',
-        tag: 'Wants predictable monthly salary',
+      'Business, startup ya creator path pe Tau Ji aur Mamaji shock mein aate hain, Dadi confuse hoti hain, aur Cousin sach bolta hai.',
+    heroReplies: [
+      {
+        speaker: 'Tau Ji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Business?! Hum toh keh rahe the stable naukri karo, par tumne suna kab hamari baat? 😤”',
       },
+      {
+        speaker: 'Mamaji',
+        angle: 'Comparison',
+        text: '“Pados wale uncle ka beta mahine ki fixed salary laata hai — tum yeh naya experiment kyun kar rahe ho? 🙄”',
+      },
+      {
+        speaker: 'Cousin',
+        angle: 'Sarcasm',
+        text: '“Jab tak pehla ₹1 lakh profit ghar nahi aata tab tak inke liye yeh ‘phone pe timepass’ hi rahega bro 💅”',
+      },
+    ],
+    dialogues: {
       tauji: {
-        badge: 'REPUTATION CHECK',
+        badge: 'STABLE NAUKRI?!',
         dialogue:
-          '“Jab koi poochta hai beta kya karta hai, toh ‘engineering/bank’ bolna aasaan hota hai. Ab main kya bolunga — ‘internet pe video banata hai’?”',
-        tag: 'Rishtedaar intro problem',
+          '“Business?! Hum toh keh rahe the stable naukri karo, par tumne suna kab hamari baat? 😤”',
+        tag: 'Risk intolerance: 100%',
+      },
+      mamaji: {
+        badge: 'PROFIT AUDIT',
+        dialogue:
+          '“Shauk theek hai beta, par pados wale uncle ke bete ki tarah har mahine fixed salary kaise aayegi? 🙄”',
+        tag: 'Wants monthly guarantee',
       },
       dadi: {
-        badge: 'INNOCENT CONFUSION',
+        badge: 'SWEET CONFUSION',
         dialogue:
-          '“Beta yeh ‘YouTube’ mein kya TV pe aate hain? Achha hai, bas camera ke saamne baal sahi karke baitha kar, sab log dekhte hain!”',
-        tag: 'Wholesome Dadi moment',
+          '“Achha kaam hai beta, bas jab TV ya akhbaar mein photo aaye toh padosiyon ko zaroor dikhana!”',
+        tag: 'Wholesome Dadi logic',
       },
       cousin: {
-        badge: 'GEN-Z ALLY',
+        badge: 'REALITY CHECK',
         dialogue:
-          '“Bro jab tak tera pehla ₹1 lakh sponsor cheque ghar pe nahi aayega, inko lagega tu timepass kar raha hai. Link bhej, main subscribe karta hoon.”',
-        tag: 'Respect after monetization',
+          '“Jab tak pehla bada cheque nahi dikhega, tab tak elders isko ‘hobby’ hi bolenge — tu laga reh! 💅”',
+        tag: 'Gen-Z ally',
       },
     },
     whatsapp: [
-      { sender: 'tauji', text: 'Samajh nahi aaya — yeh proper company hai ya khud se hi shuru kar rahe ho?' },
-      { sender: 'mamaji', text: 'Pehle 6 mahine part-time try kar lo, seedha full-time mat koodo.' },
-      { sender: 'dadi', text: 'TV pe aaye toh mujhe channel number bata dena beta!' },
-      { sender: 'cousin', text: 'Dadi waiting for Prime Time broadcast 😂😂' },
+      { sender: 'tauji', text: 'Business?! Hum toh keh rahe the achi naukri karo — bina soche kood gaye?' },
+      { sender: 'mamaji', text: 'Backup mein ek part-time job toh rakho kam se kam!' },
+      { sender: 'dadi', text: 'Kaam chhota ho ya bada, bas mehnat aur time pe khana mat bhoolna beta.' },
     ],
     quickReplies: [
       {
-        id: 'business',
-        userLabel: 'Digital media business hai Tau Ji',
-        userMessage: 'Tau Ji yeh proper digital media & consulting business hai, clients hote hain.',
+        id: 'clients',
+        userLabel: 'Proper clients aur revenue model ready hai!',
+        userMessage: 'Hawa mein nahi kiya Tau Ji, proper business plan aur clients ready hain!',
         replySender: 'tauji',
-        replyText:
-          '“Achha, clients aur billing hoti hai toh theek hai. Bas accounts clear rakhna.”',
-      },
-      {
-        id: 'dadi_channel',
-        userLabel: 'Dadi phone pe dikhaunga aapko!',
-        userMessage: 'Dadi TV pe nahi, aapke phone pe dikhaunga pehla episode!',
-        replySender: 'dadi',
-        replyText:
-          '“Haan wahin dikha dena, bhajan bhi daalna ek aadha beech mein.”',
+        replyText: '“Plan aur hisaab pakka hai toh theek hai — ab result dikha ke sabko chup karao.”',
       },
     ],
     finalPunchline:
-      'Jab tak rishtedaaron ko samajh nahi aata tum kya karte ho, tab tak woh usse “phone chalana” hi kehte hain.',
+      'Jab tak rishtedaaron ko tumhara business samajh nahi aata, tab tak woh usse “naya shauk” hi kehte hain.',
     comebacks: [
       {
-        strategy: 'Boring Corporate Translation',
-        text: '“Main Digital Media & Brand Consulting mein hoon Ji — international clients ke saath kaam hota hai.”',
+        strategy: 'Boring Translation',
+        text: '“Digital consulting aur B2B services ka kaam hai Ji, proper GST aur clients ke saath.”',
       },
       {
         strategy: 'Reverse Card',
-        text: '“Aajkal sab badi companies online creators ko hire karti hain, TV ads se zyaada budget yahan hai.”',
+        text: '“Aaj har badi company aise hi shuru hui thi Uncle — thoda risk toh lena padta hai!”',
       },
     ],
   },
@@ -531,67 +583,69 @@ export const SCENARIO_TEMPLATES = {
   moving_out: {
     relatives: ['dadi', 'bua', 'tauji', 'cousin'],
     reasonForSelection:
-      'Same city mein alag shift hone ko Dadi emotional leti hain, Bua drama dhoondhti hain, Tau Ji paise ki barbadi maante hain, aur Cousin jealous hota hai.',
+      'Alag flat lene par Dadi emotional hoti hain, Bua drama dhoondhti hain, Tau Ji rent calculate karte hain, aur Cousin jealous hota hai.',
+    heroReplies: [
+      {
+        speaker: 'Dadi Ji',
+        angle: 'Guilt-Trip',
+        text: '“Ghar mein kya kami thi beta jo rent pe rehna hai — kya ab ghar ka khana bura lagne laga? 🥺”',
+      },
+      {
+        speaker: 'Bua Ji',
+        angle: 'Taana',
+        text: '“Same city mein alag flat?! Ghar mein kisi se jhagda hua hai kya… ya koi raaz hai? 🙄”',
+      },
+    ],
     dialogues: {
       dadi: {
-        badge: 'PERSONAL INSULT?',
+        badge: 'EMOTIONAL GUILT',
         dialogue:
-          '“Ghar mein kya kami pad gayi beta jo rent de ke bahar rehna hai? Kya ghar ka khana aur hamara saath ab bojh lagne laga?”',
-        tag: 'Emotional guilt level: 100',
+          '“Ghar mein kya kami thi beta jo kiraye pe rehna hai — kya humara pyaar aur ghar ka khana kam pad gaya?”',
+        tag: 'Guilt level: Max',
       },
       bua: {
         badge: 'DRAMA RADAR',
         dialogue:
-          '“Same city mein hoke bhi alag flat? Ghar mein kisi se kuch kaha-suni hui hai kya… ya akele rehne ki koi khaas wajah hai?”',
+          '“Same city mein alag flat?! Log kya kahenge — ghar mein koi baat hui hai kya? 🙄”',
         tag: 'Suspecting secret life',
       },
       tauji: {
         badge: 'RENT MATH',
         dialogue:
-          '“₹25,000 har mahine kisi aur ke makaan ka kiraya bharna samajhdaari nahi hai. Wahi paisa bacha ke apne ghar pe lagao.”',
+          '“Har mahine ₹25,000 kiraya phookna samajhdaari nahi hai — wahi paisa ghar pe bacha ke rakho 😤”',
         tag: 'Pure math logic',
       },
       cousin: {
-        badge: 'ENVY + TRUTH',
+        badge: 'PURE ENVY',
         dialogue:
-          '“Bhai tu toh azaad ho gaya! Yahan Sunday ko 9 baje tak sone pe bhi ‘hostel bana rakha hai’ sunna padta hai. Mujhe weekend pe chhupne dena.”',
-        tag: 'Wants spare key',
+          '“Bhai tu toh azaad ho gaya! Mujhe bhi weekend pe chhupne ke liye ek spare key de dena 💅”',
+        tag: 'Wants weekend asylum',
       },
     },
     whatsapp: [
       { sender: 'bua', text: 'Alag flat le liya? Arre mummy-papa ke saath rehne mein kya problem thi?' },
-      { sender: 'tauji', text: 'Same sheher mein rent dena fizool kharchi hai, baaki tumhari marzi.' },
-      { sender: 'dadi', text: 'Kam se kam har Sunday toh ghar aa jaana, tiffin bhej diya karungi.' },
-      { sender: 'cousin', text: 'Party at the new flat!! (Oops wrong group)' },
+      { sender: 'tauji', text: 'Same sheher mein rent dena fizool kharchi hai!' },
+      { sender: 'dadi', text: 'Har Sunday toh ghar aa jaana beta, tiffin bhej diya karungi.' },
     ],
     quickReplies: [
       {
         id: 'commute',
-        userLabel: 'Office paas padta hai, 2 ghante bachte hain',
-        userMessage: 'Office bilkul paas hai, roz 3 ghante traffic mein nahi phansna.',
-        replySender: 'tauji',
-        replyText:
-          '“Time bach raha hai toh theek hai, par bahar ka khana kam aur ghar aana-jaana barkaraar rakhna.”',
-      },
-      {
-        id: 'tiffin',
-        userLabel: 'Dadi aapka tiffin toh fix hai ❤️',
-        userMessage: 'Dadi har weekend ghar aayenge, aapke haath ka khana chhod sakta hoon kya!',
+        userLabel: 'Office paas hai, 3 ghante travel bachta hai!',
+        userMessage: 'Sirf office commute bachane ke liye paas shift hua hoon, weekend ghar pe hi rahunga.',
         replySender: 'dadi',
-        replyText:
-          '“Haan badiya, parathe aur achaar rakhwa dungi tere liye.”',
+        replyText: '“Chalo weekend pe aate rehna, ghar ki sabzi-roti le jaana!”',
       },
     ],
     finalPunchline:
-      'India mein same city mein alag flat lena “adulting” nahi, balki 3-month emotional negotiation project hota hai.',
+      'Same city mein alag flat lena “adulting” nahi, balki 3-month emotional negotiation project hota hai.',
     comebacks: [
       {
         strategy: 'Traffic Alibi',
-        text: '“Roz 3 ghante travel se health kharab ho rahi thi, office ke paas shift hona zaroori tha.”',
+        text: '“Roz 3 ghante traffic se back pain ho raha tha, office ke paas shift hona zaroori tha.”',
       },
       {
         strategy: 'Sweet Reassurance',
-        text: '“Weekend toh ghar pe hi beetega ji, bas weekdays mein kaam ke paas reh raha hoon.”',
+        text: '“Saturday-Sunday toh ghar pe hi milenge, bas weekdays mein time bacha raha hoon.”',
       },
     ],
   },
@@ -599,67 +653,74 @@ export const SCENARIO_TEMPLATES = {
   anti_marriage_stance: {
     relatives: ['bua', 'dadi', 'tauji', 'cousin'],
     reasonForSelection:
-      'Shaadi na karne ki baat par poora parampara department active hota hai: Bua, Dadi, Tau Ji, aur sarcastic Cousin.',
+      'Shaadi na karne ki baat par poori Rishtedaar Sena alarm baja deti hai — comparison, guilt-trip aur sarcasm sab ek saath!',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Taana',
+        text: '“Log kya kahenge beta — umar nikli ja rahi hai, biodata bhi purana ho raha hai! 🙄”',
+      },
+      {
+        speaker: 'Dadi Ji',
+        angle: 'Guilt-Trip',
+        text: '“Abhi jawaani mein sab theek lagta hai, budhape mein paani ka gilaas kaun dega beta? 🤔”',
+      },
+      {
+        speaker: 'Tau Ji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Har cheez ka sahi waqt hota hai — baad mein ache rishte milna band ho jaate hain 😤”',
+      },
+    ],
     dialogues: {
       bua: {
-        badge: 'SYSTEM ERROR',
+        badge: 'BIODATA ALERT',
         dialogue:
-          '“Aise kaise ‘shaadi nahi karni’? Koi bura experience raha hai kya, ya tumhe lagta hai akele poori zindagi kat jayegi? Log kya bolenge!”',
-        tag: 'Cannot process choice',
+          '“Log kya kahenge beta — umar nikli ja rahi hai, biodata bhi purana ho raha hai! 🙄”',
+        tag: 'Clock countdown active',
       },
       dadi: {
-        badge: 'CLASSIC EMOTION',
+        badge: 'CLASSIC GUILT',
         dialogue:
-          '“Abhi jawaani mein sab acha lagta hai beta, budhape mein kaun paani ka gilaas dega? Mere jaane se pehle bas ek baar ghar basa le.”',
-        tag: 'Glass of water argument',
+          '“Abhi jawaani mein akele rehna acha lagta hai, budhape mein chai ka cup kaun dega beta?”',
+        tag: 'Classic emotion card',
       },
       tauji: {
-        badge: 'SOCIETY RULEBOOK',
+        badge: 'SOCIETY RULE',
         dialogue:
-          '“Har cheez ka ek sahi waqt hota hai. Aaj mana kar doge, phir 35 ke baad ache rishte milna band ho jaate hain.”',
-        tag: 'Age clock lecture',
+          '“Har kaam waqt pe hota hai — abhi mana karoge toh 35 ke baad sirf pachtana padega 😤”',
+        tag: 'Age clock warning',
       },
       cousin: {
-        badge: 'REVERSE ROAST',
+        badge: 'SURVIVAL TIP',
         dialogue:
-          '“Bhai inke saamne haan-haan bol ke ‘abhi career focus hai’ bol de, varna har festival pe tera Shaadi.com profile live edit hoga.”',
-        tag: 'Survival tip from inside',
+          '“Inke aage ‘abhi career set kar raha hoon’ bol ke bhaag le, varna Sunday ko tera profile live banega 💅”',
+        tag: 'Pro evasion hack',
       },
     },
     whatsapp: [
-      { sender: 'bua', text: 'Yeh aajkal ke bacche kya bolne lage hain — bina shaadi ke kaise chalega?' },
-      { sender: 'dadi', text: 'Koi achi si ladki/ladka dikhao isko, milte hi khud maan jayega!' },
-      { sender: 'tauji', text: 'Jab tak zimmedari nahi aati tab tak aisi hi baatein aati hain.' },
-      { sender: 'cousin', text: 'Wait till they find out marriage isn’t mandatory in the Constitution 💀' },
+      { sender: 'bua', text: 'Log kya kahenge beta — umar nikli ja rahi hai, ab toh haan bol do!' },
+      { sender: 'dadi', text: 'Koi achi si photo dikhao isko, dekhte hi maan jayega!' },
+      { sender: 'cousin', text: 'Bhai tu phone off kar de aaj ke liye, warning de raha hoon 😂' },
     ],
     quickReplies: [
       {
-        id: 'water',
-        userLabel: 'Paani toh Blinkit se bhi aa jaata hai Dadi',
-        userMessage: 'Dadi budhape ke liye nurse aur Blinkit dono honge, tension mat lo!',
-        replySender: 'dadi',
-        replyText:
-          '“Chup badmaash! Har baat mein mazaak mat uda, parivaar parivaar hota hai.”',
-      },
-      {
         id: 'delay',
-        userLabel: 'Abhi 2-3 saal career pe focus hai',
-        userMessage: 'Abhi thoda settle ho jaaun, phir dekhenge.',
+        userLabel: 'Abhi 2 saal sirf career pe focus hai',
+        userMessage: 'Abhi mana nahi, bas pehle thoda aur settle ho jaaun!',
         replySender: 'bua',
-        replyText:
-          '“Haan dekhna toh padega hi! Main tab tak 2-3 ache contacts save karke rakhti hoon.”',
+        replyText: '“Haan toh tab tak main 2-3 ache options save karke rakhti hoon!”',
       },
     ],
     finalPunchline:
-      'Indian family mein shaadi optional nahi hoti — sirf “abhi nahi, baad mein” bol ke aap 6 mahine ki peace kharid sakte ho.',
+      'Indian family mein “shaadi nahi karni” option nahi hota — sirf “thoda settle ho ke karta hoon” bol ke 6 mahine ki shanti milti hai.',
     comebacks: [
       {
         strategy: 'Delay Tactic',
-        text: '“Abhi bilkul mana nahi hai ji, bas pehle financially rock-solid ho jaaun.”',
+        text: '“Mana nahi hai ji, bas pehle thoda aur financially stable ho jaaun.”',
       },
       {
         strategy: 'Reverse Card',
-        text: '“Jab aapke jaise happy couple milenge tab sochunga — aap hi toh bolte ho shaadi mein bahut adjustments hain!”',
+        text: '“Jab aapki tarah perfect jodi milegi tab sochunga — abhi toh sab ladte hi dikhte hain!”',
       },
     ],
   },
@@ -667,52 +728,63 @@ export const SCENARIO_TEMPLATES = {
   reject_rishta: {
     relatives: ['bua', 'mamaji', 'dadi'],
     reasonForSelection:
-      'Rishta reject karne par matchmakers (Bua, Mamaji) hurt hote hain aur Dadi expectations samjhati hain.',
+      'Rishta reject karne par matchmakers (Bua, Mamaji) hurt hote hain aur Dadi expectations check karti hain.',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Taana',
+        text: '“Itna acha rishta thukra diya? Zyada padh-likh ke nakhre badh gaye hain kya beta! 🙄”',
+      },
+      {
+        speaker: 'Mamaji',
+        angle: 'Unsolicited Advice',
+        text: '“Sirf ek mulaqat mein mana nahi karte — ruko mere paas 5 aur biodata hain, kal bhejta hoon!”',
+      },
+    ],
     dialogues: {
       bua: {
         badge: 'TOO PICKY?',
         dialogue:
-          '“Itna padha-likha, sanskaari parivaar tha — phir bhi kya kami nikaal di? Har kisi mein 100% perfection dhoondhoge toh kaise chalega?”',
-        tag: 'Feels personally rejected',
+          '“Itna acha ghar tha, phir bhi kami nikaal di? Itne nakhre ache nahi hote beta 🙄”',
+        tag: 'Feels personally offended',
       },
       mamaji: {
-        badge: 'BIODATA PORTFOLIO',
+        badge: 'ENDLESS PIPELINE',
         dialogue:
-          '“Arre reject karne se pehle ek baar mil toh lete! Sirf photo aur ek line dekh ke mana nahi karte — ruko mere paas 4 aur contacts hain.”',
-        tag: 'Has endless pipeline',
+          '“100% perfect koi nahi hota — koi nahi, kal subah 4 naye biodata bhej raha hoon dekh lena!”',
+        tag: 'Matchmaker mode ON',
       },
       dadi: {
-        badge: 'OLD SCHOOL LOGIC',
+        badge: 'FAIR AT LAST',
         dialogue:
-          '“Thoda adjust karna seekho beta. Humare time pe toh shaadi ke baad pasand aata tha — par chalo agar dil nahi maana toh zabardasti bhi nahi.”',
-        tag: 'Surprisingly fair at the end',
+          '“Thoda adjust karna seekho beta… par chalo agar dil nahi maana toh zabardasti bhi nahi.”',
+        tag: 'Secretly supportive',
       },
     },
     whatsapp: [
-      { sender: 'bua', text: 'Unhone kya bola phir jab humne mana kiya? Mujhe toh badi sharm aayi.' },
+      { sender: 'bua', text: 'Unhone kya bola jab mana kiya? Mujhe toh badi sharm aayi!' },
       { sender: 'mamaji', text: 'Koi baat nahi, criteria thoda flexible rakho — next week ek aur dekhte hain.' },
-      { sender: 'dadi', text: 'Jahan bacche ki marzi aur izzat ho wahin hona chahiye, jaldbaazi mat karo.' },
+      { sender: 'dadi', text: 'Jahan dil aur izzat ho wahin hona chahiye, jaldbaazi mat karo.' },
     ],
     quickReplies: [
       {
         id: 'vibe',
-        userLabel: 'Compatibility match nahi hui',
-        userMessage: 'Family achi thi, bas hamari thinking aur values match nahi hui.',
+        userLabel: 'Hamari thinking match nahi hui',
+        userMessage: 'Family achi thi, bas hamari values aur mindset match nahi hue.',
         replySender: 'bua',
-        replyText:
-          '“Theek hai beta, par thoda jaldi final karo — ache log zyaada wait nahi karte.”',
+        replyText: '“Chalo koi nahi, par ab jaldi final karo beta!”',
       },
     ],
     finalPunchline:
-      'Ek rishta mana karne ka matlab hota hai ki ab agle din aapke phone pe 7 naye PDF biodata girne wale hain.',
+      'Ek rishta mana karne ka matlab hai ki kal subah WhatsApp pe 6 naye PDF biodata girne wale hain.',
     comebacks: [
       {
-        strategy: 'Kundali Card',
-        text: '“Pandit ji ne bola tha gunn nahi mil rahe aur thoda dosh hai, isliye aage nahi badh sakte.”',
+        strategy: 'Polite Boundary',
+        text: '“Family bahut achi thi, bas future goals aur compatibility match nahi hui.”',
       },
       {
-        strategy: 'Polite Boundary',
-        text: '“Parivaar bahut acha tha, bas hum dono ko laga ki humari compatibility nahi banegi.”',
+        strategy: 'Grey Rock',
+        text: '“Abhi thoda time chahiye ji, sahi match aane par khud batayenge.”',
       },
     ],
   },
@@ -720,52 +792,63 @@ export const SCENARIO_TEMPLATES = {
   dating_or_love: {
     relatives: ['aunty', 'bua', 'cousin'],
     reasonForSelection:
-      'Dating/love news sabse pehle Pados Wali Aunty aur Bua ke radar pe aati hai, jabki Cousin cover deta hai.',
+      'Dating news par sabse pehle Pados Wali Aunty aur Bua Ji radar chalati hain, jabki Cousin warning deta hai.',
+    heroReplies: [
+      {
+        speaker: 'Pados Wali Aunty',
+        angle: 'Colony Gossip',
+        text: '“Maine toh tabhi samajh liya tha jab gate pe muskura ke call chal rahi thi — kab milwa rahe ho? 💅”',
+      },
+      {
+        speaker: 'Bua Ji',
+        angle: 'Investigative Taana',
+        text: '“Humein koi problem nahi beta, bas background, job aur salary pakki honi chahiye… photo dikhao zara! 🙄”',
+      },
+    ],
     dialogues: {
       aunty: {
-        badge: 'NEIGHBOUR SCOOP',
+        badge: '4K BALCONY CCTV',
         dialogue:
-          '“Maine toh tabhi socha tha jab us din gate pe haste hue phone pe baat chal rahi thi! Waise kahan ke rehne wale hain, aur parents ko pata hai?”',
+          '“Maine toh tabhi pakad liya tha jab gate pe smile kar ke phone pe baat ho rahi thi! Kab bata rahe ho ghar pe? 💅”',
         tag: 'Already told 3 neighbours',
       },
       bua: {
-        badge: 'BACKGROUND CHECK',
+        badge: 'BACKGROUND AUDIT',
         dialogue:
-          '“Dekho aajkal sab modern hai, humein koi problem nahi — bas family background, job aur cast-gotra sab theek hai na? Photo toh dikhao zara!”',
-        tag: 'Says no problem, checks everything',
+          '“Dekho aajkal sab chalta hai humein koi problem nahi — bas family background aur package kaisa hai yeh batao 🙄”',
+        tag: 'Says chill, checks everything',
       },
       cousin: {
-        badge: 'WINGMAN MODE',
+        badge: 'WINGMAN ALERT',
         dialogue:
-          '“Bro delete chat history and hide Hinge notifications before Sunday lunch! Aunty ke paas 4K telescope hai, bina filter sab dekh leti hain.”',
+          '“Bro Sunday lunch se pehle phone lock kar lena — Aunty ke paas 4K telescope hai, bina filter sab dekh leti hain!”',
         tag: 'Tactical warning',
       },
     },
     whatsapp: [
-      { sender: 'aunty', text: 'Namaste didi! Aajkal beta/beti bada khush rehta hai phone pe… koi good news hai kya? 😉' },
-      { sender: 'bua', text: 'Kya baat hai humein bhi batao! Ab humse kya chhupana?' },
-      { sender: 'cousin', text: 'Abort abort!! Aunty has entered the surveillance mode 🚨' },
+      { sender: 'aunty', text: 'Aajkal badi smile aa rahi hai phone pe… koi good news hai kya? 👀' },
+      { sender: 'bua', text: 'Humein bhi batao bhai, ab apno se kya chhupana!' },
+      { sender: 'cousin', text: 'Abort abort!! Aunty radar locked on target 🚨' },
     ],
     quickReplies: [
       {
         id: 'friend',
-        userLabel: 'Sirf college/office friend hai!',
-        userMessage: 'Arre Aunty woh sirf office/project ka dost hai!',
+        userLabel: 'Sirf office/college friend hai ji!',
+        userMessage: 'Arre Aunty woh sirf project/office ka dost hai!',
         replySender: 'aunty',
-        replyText:
-          '“Haan haan aajkal ‘just friend’ hi bolte hain sab, samajh gayi main 😊”',
+        replyText: '“Haan haan aajkal ‘just friend’ hi bolte hain sab, samajh gayi main 💅”',
       },
     ],
     finalPunchline:
-      'Tumhare relationship ki official announcement se pehle Pados Wali Aunty ke paas already 3 theories ready hoti hain.',
+      'Tumhare relationship ki official announcement se pehle Pados Wali Aunty ke paas 3 theories ready hoti hain.',
     comebacks: [
       {
         strategy: 'Grey Rock',
-        text: '“Sirf colleague hai ji, project deadline chal rahi hai isliye calls hoti hain.”',
+        text: '“Sirf colleague hai ji, project ka kaam discuss ho raha tha.”',
       },
       {
         strategy: 'Reverse Card',
-        text: '“Jab kuch official hoga toh sabse pehle card aapke hi ghar aayega Aunty!”',
+        text: '“Jab kuch pakka hoga toh sabse pehle mithai aapke hi ghar aayegi Aunty!”',
       },
     ],
   },
@@ -773,45 +856,56 @@ export const SCENARIO_TEMPLATES = {
   breakup: {
     relatives: ['dadi', 'cousin'],
     reasonForSelection:
-      'Breakup jaise personal moment mein sirf 2 genuine characters fit hote hain: caring Dadi aur relatable Cousin (no forced Aunty/Tau drama).',
+      'Breakup jaise personal waqt mein sirf caring Dadi aur sarcastic Cousin fit baithte hain — koi forced gossip nahi.',
+    heroReplies: [
+      {
+        speaker: 'Cousin',
+        angle: 'Sarcastic Rescue',
+        text: '“Rona band kar aur block maar — ghar pe mat batana warna Bua agle hafte shaadi ka pandal book kar dengi 💅”',
+      },
+      {
+        speaker: 'Dadi Ji',
+        angle: 'Pure Comfort',
+        text: '“Jo tera dil dukhaye woh tere layak hi nahi tha beta — aaj teri pasand ka rajma-chawal banwati hoon.”',
+      },
+    ],
     dialogues: {
       dadi: {
-        badge: 'UNFILTERED CARE',
+        badge: 'PURE COMFORT',
         dialogue:
-          '“Jo tera dil dukhaye woh tere layak hi nahi tha beta. Aansoo mat baha, aaj teri pasand ka rajma-chawal banwati hoon — duniya mein log kam nahi hain.”',
-        tag: '100% pure Dadi comfort',
+          '“Jo tera dil dukhaye woh tere layak hi nahi tha beta — aankh poch aur aaj garma-garam rajma-chawal kha!”',
+        tag: '100% unconditional Dadi',
       },
       cousin: {
-        badge: 'NO MERCY ON EX',
+        badge: 'RISHTA TRAP ALERT',
         dialogue:
-          '“Bhai dekh, sad gaane sunna band kar aur block maar. Ghar pe mat batana warna Bua agle hafte hi ‘ab hamari pasand se shaadi kar lo’ leke aa jayengi.”',
-        tag: 'Saves you from rishta trap',
+          '“Ghar pe mat batana warna Bua isko ‘arranged marriage ka shubh mauka’ samajh ke biodata khol dengi 💅”',
+        tag: 'Saves you from next drama',
       },
     },
     whatsapp: [
-      { sender: 'cousin', text: 'Bro ice cream leke aa raha hoon, gate khol. Phone band kar thodi der.' },
-      { sender: 'dadi', text: 'Kya hua mere bache ko? Thik toh hai na? Aaj shaam ko mere paas baithna.' },
+      { sender: 'cousin', text: 'Bro ice cream leke aa raha hoon, gate khol. Phone side rakh thodi der.' },
+      { sender: 'dadi', text: 'Kya hua mere bache ko? Aaj shaam ko mere paas baithna ❤️' },
     ],
     quickReplies: [
       {
         id: 'rajma',
         userLabel: 'Dadi rajma-chawal bana do bas ❤️',
-        userMessage: 'Bas Dadi ke haath ka rajma-chawal mil jaaye toh sab theek ho jayega.',
+        userMessage: 'Bas Dadi ke haath ka khana mil jaaye toh sab theek ho jayega.',
         replySender: 'dadi',
-        replyText:
-          '“Abhi bana deti hoon beta, par zyada mat soch — bhagwan sab acha karega.”',
+        replyText: '“Abhi banwati hoon beta, zyada mat soch — sab acha hoga.”',
       },
     ],
     finalPunchline:
-      'Dil tootne ka sabse bada darr breakup nahi hota — balki yeh ki gharwalon ko pata chalte hi shaadi ki file khul jayegi.',
+      'Breakup se bada darr yeh hota hai ki gharwalon ko pata chalte hi turant shaadi ki file khul jayegi.',
     comebacks: [
       {
         strategy: 'Privacy Shield',
-        text: '“Personal priorities alag thin, dono ne mutually decide kiya move on karne ka.”',
+        text: '“Dono ke goals alag the, peacefully move on karne ka decide kiya.”',
       },
       {
-        strategy: 'Cousin Shield',
-        text: '“Bas thoda busy hoon kaam mein, sab badhiya chal raha hai.”',
+        strategy: 'Grey Rock',
+        text: '“Bas abhi kaam aur khud pe focus kar raha hoon, sab badhiya hai.”',
       },
     ],
   },
@@ -819,52 +913,63 @@ export const SCENARIO_TEMPLATES = {
   salary_privacy: {
     relatives: ['bua', 'mamaji', 'cousin'],
     reasonForSelection:
-      'Salary poochne wale boundary issue pe Bua Ji curious hoti hain, Mamaji status check karte hain, aur Cousin Reddit-style evasion tip deta hai.',
+      'Salary poochne pe Bua Ji curious hoti hain, Mamaji status check karte hain, aur Cousin smart defence batata hai.',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Sneaky Taana',
+        text: '“Humse kya chhupana beta? Bas yeh bata do pados wale uncle ke bete jitna mil jaata hai na? 🙄”',
+      },
+      {
+        speaker: 'Cousin',
+        angle: 'Survival Hack',
+        text: '“Jitni kam salary bologe utni kam udhaar requests aayengi — ‘bas metro aur chai nikal jaati hai’ bol de! 💅”',
+      },
+    ],
     dialogues: {
       bua: {
-        badge: 'NOSEY CURIOSITY',
+        badge: 'SNEAKY PROBE',
         dialogue:
-          '“Arre hum toh apne hi hain, humse kya sharm? Bas yehi jaanna tha ki kharcha-paani aaram se chal jaata hai na… waise tax slab kaunsa lagta hai?”',
-        tag: 'Sneaky indirect calculation',
+          '“Apno se kya sharm beta? Bas yeh batao pados wale uncle ke bete se zyaada milta hai ya kam? 🙄”',
+        tag: 'Reverse-engineering your CTC',
       },
       mamaji: {
-        badge: 'BENCHMARKING',
+        badge: 'TAX AUDIT',
         dialogue:
-          '“Dekho package chhupane se kuch nahi hota, humein bas check karna hota hai ki market ke hisaab se sahi mil raha hai ya tumhe kam de rahe hain.”',
+          '“Package chhupane se kuch nahi hota — batao, main check karta hoon PF aur tax sahi kat raha hai ya nahi!”',
         tag: 'Claims it is for your good',
       },
       cousin: {
-        badge: 'PRO TIP',
+        badge: 'SMART DEFENCE',
         dialogue:
-          '“Jitni kam salary bologe utni kam loan requests aur comparisons aayenge. Bol do ‘bas PG aur Metro ka kharcha nikal jaata hai’ — instant peace!”',
-        tag: 'Reddit-certified survival',
+          '“Bol do ‘HR NDA signed hai, batane pe fine lagta hai’ — ek second mein saare sawaal band ho jayenge 💅”',
+        tag: 'Tested survival move',
       },
     },
     whatsapp: [
-      { sender: 'bua', text: 'Waise naye job mein in-hand kitna mil jaata hai? Sirf idea lene ke liye pooch rahi hoon!' },
-      { sender: 'mamaji', text: 'Basic aur HRA split batao, main check karta hoon PF sahi kat raha hai ya nahi.' },
-      { sender: 'cousin', text: 'Tell them “HR NDA signed hai, ₹10 lakh fine lagta hai batane pe” 😂' },
+      { sender: 'bua', text: 'Waise naye job mein in-hand kitna milta hai? Sirf idea ke liye pooch rahi hoon!' },
+      { sender: 'mamaji', text: 'CTC split bhejo, main tax saving bata dunga.' },
+      { sender: 'cousin', text: 'Bolo “bas Metro card recharge ho jaata hai ji” 😂' },
     ],
     quickReplies: [
       {
         id: 'nda',
-        userLabel: 'Company policy mein mana hai ji',
-        userMessage: 'Company NDA hai, salary disclose karna allowed nahi hai.',
+        userLabel: 'Company NDA mein mana hai ji!',
+        userMessage: 'Offer letter mein strict NDA hai, package batana allowed nahi hai.',
         replySender: 'bua',
-        replyText:
-          '“Acha acha, badi companies mein aisa hota hoga… bas kam se kam apna khayal rakhna.”',
+        replyText: '“Acha acha badi companies mein aisa hota hoga… bas khush raho.”',
       },
     ],
     finalPunchline:
-      'India mein relatives aapse salary poochte nahi — woh bas “tax slab” aur “flat EMI” ke zariye reverse-engineer karte hain.',
+      'Relatives seedha salary nahi poochte — woh bas “tax slab” aur “flat EMI” ke zariye tumhara package calculate karte hain.',
     comebacks: [
       {
         strategy: 'NDA Excuse',
-        text: '“Offer letter mein strict confidentiality clause hai ji, salary share karna mana hai.”',
+        text: '“Company policy mein compensation share karna strictly prohibited hai ji.”',
       },
       {
         strategy: 'Grey Rock',
-        text: '“Bhagwaan ki daya se guzara chal jaata hai aaram se, aap batao aapki tabiyat kaisi hai?”',
+        text: '“Guzara aaram se chal jaata hai, aap batao ghar mein sab kaise hain?”',
       },
     ],
   },
@@ -872,52 +977,63 @@ export const SCENARIO_TEMPLATES = {
   big_spend_or_trip: {
     relatives: ['mamaji', 'aunty', 'cousin'],
     reasonForSelection:
-      'Mehenge purchase ya Goa/solo trip pe Mamaji FD math lagate hain, Aunty show-off/paisa track karti hain, aur Cousin trip photo maangta hai.',
+      'Mehenge purchase ya trip pe Mamaji FD math lagate hain, Aunty EMI check karti hain, aur Cousin maze leta hai.',
+    heroReplies: [
+      {
+        speaker: 'Mamaji',
+        angle: 'Unsolicited Advice',
+        text: '“Itna paisa trip aur phone pe uda diya? Yahi FD mein daala hota toh 10 saal mein double ho jaata! 😤”',
+      },
+      {
+        speaker: 'Pados Wali Aunty',
+        angle: 'Taana',
+        text: '“Badi shauqeen lifestyle hai! Waise cash mein liya ya zero-cost EMI chal rahi hai? 🙄”',
+      },
+    ],
     dialogues: {
       mamaji: {
-        badge: 'FD CALCULATOR',
+        badge: 'COMPOUND INTEREST',
         dialogue:
-          '“Itna paisa ek phone ya 4 din ki trip pe uda diya? Agar yahi paisa 15 saal index fund mein rakha hota toh aaj double-triple ho jaata!”',
-        tag: 'Converts joy into compound interest',
+          '“Itna paisa trip/phone pe uda diya? Agar yahi SIP mein daalte toh aaj double ho jaata 😤”',
+        tag: 'Turns joy into math',
       },
       aunty: {
         badge: 'EMI DETECTIVE',
         dialogue:
-          '“Bada shauqeen ladka/ladki hai! Waise cash mein liya ya zero-cost EMI pe? Hamare yahan toh pehle ghar ke liye fridge aaya tha.”',
-        tag: 'Tracking household priorities',
+          '“Waah! Cash mein liya ya 24-month EMI chal rahi hai? Mummy ke liye bhi kuch laaye kya? 🙄”',
+        tag: 'Priority audit',
       },
       cousin: {
-        badge: 'PRIORITIES RIGHT',
+        badge: 'CLOSE FRIENDS TIP',
         dialogue:
-          '“Mamaji ke hisaab se insaan 60 saal ki umar mein Goa jaaye jab ghutne jawab de dein. Tu enjoy kar, bas story ‘Close Friends’ pe daalna.”',
-        tag: 'Classic Close Friends tip',
+          '“Mamaji ke hisaab se 60 ki umar mein Goa jaana chahiye jab ghutne jawab de dein — tu story hide rakh bas 💅”',
+        tag: 'Instagram safety tip',
       },
     },
     whatsapp: [
-      { sender: 'aunty', text: 'Instagram pe beach photo dekhi! Badi mehngi trip lag rahi hai 😉' },
-      { sender: 'mamaji', text: 'Ghoomna theek hai, par mahine ki savings 50% se kam nahi honi chahiye.' },
-      { sender: 'cousin', text: 'Aunty ko Close Friends se hatana bhool gaya kya bhai? 💀' },
+      { sender: 'aunty', text: 'Photo dekhi! Badi mehengi lifestyle chal rahi hai aajkal 😉' },
+      { sender: 'mamaji', text: 'Ghoomna theek hai, par savings 50% se kam nahi honi chahiye!' },
+      { sender: 'cousin', text: 'Aunty ko Close Friends se hatana bhool gaya kya bro? 💀' },
     ],
     quickReplies: [
       {
-        id: 'discount',
-        userLabel: 'Company reward / heavy discount pe mila!',
-        userMessage: 'Arre office points aur festive discount mein sasta pad gaya!',
+        id: 'perk',
+        userLabel: 'Office reward points pe mila!',
+        userMessage: 'Arre festive discount aur office reward points mein sasta mil gaya!',
         replySender: 'mamaji',
-        replyText:
-          '“Phir theek hai! Deal achi mili ho toh bura nahi hai.”',
+        replyText: '“Phir theek hai! Sasti deal mili ho toh bura nahi hai.”',
       },
     ],
     finalPunchline:
-      'Tum apni mehnat ki kamai se kuch khareedo, par rishtedaar usko bhi “50% down payment + mummy ke liye kangan” mein convert kar dete hain.',
+      'Tum apni kamai se kuch khareedo, rishtedaar usko bhi “20-year FD return” mein convert kar dete hain.',
     comebacks: [
       {
         strategy: 'Company Perk Spin',
-        text: '“Office reimbursement aur credit card reward points mein mila hai ji, pocket se bahut kam laga!”',
+        text: '“Office points aur card discount mein bahut sasta mila hai ji!”',
       },
       {
         strategy: 'Grey Rock',
-        text: '“Budget plan karke hi liya hai, savings bilkul safe hain.”',
+        text: '“Savings alag rakhi hain, yeh planned budget se hi liya hai.”',
       },
     ],
   },
@@ -925,52 +1041,63 @@ export const SCENARIO_TEMPLATES = {
   late_night_habit: {
     relatives: ['aunty', 'tauji', 'dadi'],
     reasonForSelection:
-      'Late night delivery, late wakeup, ya midnight outing mein Aunty, Tau Ji aur Dadi ka exact combo trigger hota hai.',
+      'Raat 1 AM Zomato ya late wakeup par Aunty, Tau Ji aur Dadi ka classic trio active hota hai.',
+    heroReplies: [
+      {
+        speaker: 'Pados Wali Aunty',
+        angle: 'Colony Surveillance',
+        text: '“Raat 1 baje gate pe delivery boy aaya tha… sab theek hai na, ya koi party chal rahi thi? 🙄”',
+      },
+      {
+        speaker: 'Tau Ji',
+        angle: 'Pehle Hi Kaha Tha',
+        text: '“Raat 1 baje khana aur dopahar 12 baje uthna — kal se subah 6 baje utho, aadhi tension wahin khatam! 😤”',
+      },
+    ],
     dialogues: {
       aunty: {
         badge: 'MIDNIGHT RADAR',
         dialogue:
-          '“Raat ke 1 baje gate pe kaun aaya tha beta? Main toh bas paani peene uthi thi, par red bag wale ladke ko dekh ke laga koi emergency toh nahi!”',
-        tag: 'Knows your Swiggy history',
+          '“Raat 1 baje gate pe delivery wala aaya tha… main toh bas paani peene uthi thi, par koi emergency toh nahi? 🙄”',
+        tag: 'Logs every bell ring',
       },
       tauji: {
         badge: 'CURFEW ORDER',
         dialogue:
-          '“Raat ko 1 baje khana aur dopahar 12 baje uthna — yeh koi insaani routine nahi hai. Kal se 7 baje utho, aadhi bimari waise hi khatam.”',
-        tag: 'Blames routine for everything',
+          '“Raat 1 baje khana aur dopahar mein good morning? Kal se 6 baje uthna shuru karo 😤”',
+        tag: 'Routine lecture',
       },
       dadi: {
-        badge: 'HEALTH WORRY',
+        badge: 'CARE MODE',
         dialogue:
-          '“Bahar ka masala kha ke pet kharab kar lega beta! Mujhe bol deta toh main 10 minute mein garam khichdi aur papad bana deti.”',
-        tag: 'Genuinely caring',
+          '“Bahar ka masala pet kharab karega beta — mujhe jagaa deta toh 10 minute mein garam khichdi bana deti!”',
+        tag: 'Genuinely sweet',
       },
     },
     whatsapp: [
-      { sender: 'aunty', text: 'Sab theek hai na? Kal raat 1:10 AM pe aapki light jal rahi thi aur bell baji!' },
+      { sender: 'aunty', text: 'Sab theek hai na? Raat 1:10 AM pe aapki bell baji thi!' },
       { sender: 'tauji', text: 'Raat ko kaam hai ya phone chal raha hai? Routine sudhaaro!' },
-      { sender: 'dadi', text: 'Raat ko bhook lagi thi toh mujhe jagaa deta beta, bahar ka kyun mangwaya?' },
+      { sender: 'dadi', text: 'Bhook lagi thi toh ghar ka khaana kha leta beta!' },
     ],
     quickReplies: [
       {
-        id: 'shift',
+        id: 'client',
         userLabel: 'US client call chal rahi thi!',
-        userMessage: 'Raat ko US client meeting chal rahi thi, isliye kaam ke beech khana mangwaya.',
+        userMessage: 'Raat ko international client call thi, isliye kaam ke beech order kiya.',
         replySender: 'tauji',
-        replyText:
-          '“Achha, kaam ke chakkar mein tha toh alag baat hai. Par sehet ka dhyan rakho.”',
+        replyText: '“Kaam ke liye tha toh alag baat hai, par sehat ka dhyan rakho.”',
       },
     ],
     finalPunchline:
-      'Mohalle mein CCTV cameras baad mein lage — Pados Wali Aunty ne raat 12 baje ki deliveries pehle se log kar rakhi hain.',
+      'Colony mein CCTV baad mein lage — Pados Wali Aunty ne raat 12 baje ke orders pehle se note kar rakhe hain.',
     comebacks: [
       {
         strategy: 'US Timezone Alibi',
-        text: '“Client US timezone mein hai Aunty, raat ko kaam chal raha tha isliye late jagna pada.”',
+        text: '“Client US timezone mein hai Aunty, kaam ke chakkar mein late jagna pada.”',
       },
       {
         strategy: 'Sweet Deflect',
-        text: '“Aapko neend kharab nahi karni thi Dadi, bas ek chhoti si bhook lag gayi thi.”',
+        text: '“Aapko neend disturb nahi karni thi Dadi, bas chhoti si bhook lag gayi thi!”',
       },
     ],
   },
@@ -978,44 +1105,55 @@ export const SCENARIO_TEMPLATES = {
   appearance_or_pet: {
     relatives: ['dadi', 'aunty', 'cousin'],
     reasonForSelection:
-      'Naya haircut, tattoo, fashion ya pet adopt karne par Dadi traditions yaad karti hain, Aunty gossip karti hain, aur Cousin hype karta hai.',
+      'Naya haircut, tattoo ya pet choice pe Dadi shock hoti hain, Aunty shaadi photos se jodti hain, aur Cousin hype karta hai.',
+    heroReplies: [
+      {
+        speaker: 'Pados Wali Aunty',
+        angle: 'Taana',
+        text: '“Aajkal yeh fashion chalta hai na… par shaadi ke album mein thoda simple look hi acha lagta hai! 💅”',
+      },
+      {
+        speaker: 'Dadi Ji',
+        angle: 'Guilt-Trip Care',
+        text: '“Acha lag raha hai beta, par itna dard kyun saha — nazar na lag jaaye mere bachhe ko!”',
+      },
+    ],
     dialogues: {
       dadi: {
         badge: 'TRADITIONAL SHOCK',
         dialogue:
-          '“Arre yeh haath pe kya likhwa liya / baal itne chhote kyun karwa liye? Acha toh lag raha hai par dard nahi hua kya mere bache ko?”',
+          '“Arre yeh naya look badhiya hai par itne chhote baal kyun karwaye? Sardi lag jayegi beta!”',
         tag: 'Half shocked, half protective',
       },
       aunty: {
-        badge: 'FASHION CRITIC',
+        badge: 'WEDDING ALBUM CRITIC',
         dialogue:
-          '“Aajkal toh yahi fashion chal raha hai na… par shaadi ke photo mein thoda simple look hi acha lagta hai. Mummy ne kuch bola nahi?”',
-        tag: 'Connects haircut to wedding album',
+          '“Aajkal sab modern ho gaya hai… par rishte ki photo mein simple look hi chalta hai na! 💅”',
+        tag: 'Links haircut to marriage',
       },
       cousin: {
         badge: 'VIBE CHECK',
         dialogue:
-          '“Mast lag raha hai bhai! Bas Bua ke aage full sleeves pehen lena jab tak unka shock digest na ho jaaye 😂”',
-        tag: 'Practical wardrobe tip',
+          '“Mast lag raha hai bhai! Bas Bua ke aage full sleeves pehen lena jab tak unka shock digest na ho 😂”',
+        tag: 'Wardrobe survival tip',
       },
     },
     whatsapp: [
-      { sender: 'aunty', text: 'Naya look dekha! Bade modern ho gaye ho bhai 😄' },
-      { sender: 'dadi', text: 'Jo bhi karo bas naha-dho ke saaf suthra raha karo aur time pe khao.' },
-      { sender: 'cousin', text: 'Looks fire tbh 🔥 (Bua abhi tak zoom karke dekh rahi hain)' },
+      { sender: 'aunty', text: 'Naya look dekha! Bade modern ho gaye ho aajkal 😉' },
+      { sender: 'dadi', text: 'Bas time pe naha-dho ke saaf suthra raha karo beta.' },
+      { sender: 'cousin', text: 'Fire lag raha hai bro 🔥 (Bua abhi tak photo zoom kar rahi hain)' },
     ],
     quickReplies: [
       {
-        id: 'trend',
+        id: 'temp',
         userLabel: 'Naya experiment hai, wapas grow ho jayega!',
         userMessage: 'Bas naya try kiya tha, kuch time mein normal ho jayega!',
         replySender: 'dadi',
-        replyText:
-          '“Haan koi baat nahi, jawaani mein shauk poore kar lene chahiye.”',
+        replyText: '“Haan koi baat nahi, jawaani mein shauk poore kar lene chahiye.”',
       },
     ],
     finalPunchline:
-      'Tumhare baal ya tattoo se kisi ki life pe farq nahi padta, par Aunty ko agle shaadi album ki chinta abhi se lag jaati hai.',
+      'Tumhare haircut se kisi ki life pe farq nahi padta, par Aunty ko agle shaadi album ki chinta abhi se lag jaati hai.',
     comebacks: [
       {
         strategy: 'Temporary Spin',
@@ -1023,7 +1161,7 @@ export const SCENARIO_TEMPLATES = {
       },
       {
         strategy: 'Polite Smile',
-        text: '“Thank you Aunty, aajkal office mein sab yahi casual style rakhte hain!”',
+        text: '“Thank you Aunty, office mein sab yahi casual look rakhte hain!”',
       },
     ],
   },
@@ -1031,62 +1169,71 @@ export const SCENARIO_TEMPLATES = {
   relative_clash: {
     relatives: ['bua', 'aunty', 'cousin'],
     reasonForSelection:
-      'Rishtedaaron ki taana-bazi ya gossip ke khilaaf bolne par Bua bura maan jaati hain, Aunty mirch-masala lagati hain, aur Cousin cheer karta hai.',
+      'Rishtedaaron ki gossip pe boundary rakhne se Bua bura maan jaati hain, Aunty aag lagati hain, aur Cousin taali bajata hai.',
+    heroReplies: [
+      {
+        speaker: 'Bua Ji',
+        angle: 'Guilt-Trip',
+        text: '“Lo ab hum kuch pooch bhi nahi sakte? Bade ho gaye ho toh hamari baatein hi buri lagne lagin! 🙄”',
+      },
+      {
+        speaker: 'Cousin',
+        angle: 'Sarcasm',
+        text: '“Finally kisi ne toh bola! Group mein pinnaata chha gaya hai — main toh popcorn leke baitha hoon 💅”',
+      },
+    ],
     dialogues: {
       bua: {
         badge: 'VICTIM CARD',
         dialogue:
-          '“Lo ab hum kuch pooch bhi nahi sakte? Bade ho gaye ho toh ab hamari baatein hi buri lagne lagin… theek hai, aaj se kuch nahi bolungi.”',
-        tag: 'Silent treatment until next event',
+          '“Lo ab apno se kuch pooch bhi nahi sakte? Bade ho gaye toh hamari baat hi chubhne lagi… theek hai! 🙄”',
+        tag: 'Silent treatment loading',
       },
       aunty: {
-        badge: 'FUEL TO FIRE',
+        badge: 'DRAMA AMPLIFIER',
         dialogue:
-          '“Arre didi aap dil pe mat lo, aajkal ke bacche thode sensitive hote hain. Hum toh bas apnapan dikha rahe the na!”',
-        tag: 'Pretends to calm, increases drama',
+          '“Arre aap dil pe mat lo, aajkal ke bachche thode tez bol dete hain — hum toh apnapan dikha rahe the!”',
+        tag: 'Pretends calm, fuels fire',
       },
       cousin: {
         badge: 'STANDING OVATION',
         dialogue:
-          '“Finally kisi ne toh bola! Group mein pinnaata chha gaya hai — main toh popcorn leke baitha hoon, bas ab mummy ko thoda pyaar se mana lena.”',
+          '“10/10 boundary setting bro! Bas ab 3 din family call mat uthana varna guilt-trip marathon chalegi 💅”',
         tag: 'Unofficial hero',
       },
     },
     whatsapp: [
       { sender: 'bua', text: 'Humne toh hamesha apna samajh ke poocha, aage se dhyan rakhenge 🙏' },
-      { sender: 'aunty', text: 'Arre chhodo na, bacche kabhi kabhi gusse mein bol dete hain.' },
-      { sender: 'cousin', text: '10/10 boundary setting, bas ab 3 din family call avoid karna 😂' },
+      { sender: 'aunty', text: 'Chhodo na, aajkal ke bachche thode sensitive hote hain.' },
+      { sender: 'cousin', text: 'Legend move bhai 😂 ab phone silent pe daal de!' },
     ],
     quickReplies: [
       {
         id: 'respect',
         userLabel: 'Disrespect nahi, bas privacy chahiye',
-        userMessage: 'Izzat poori hai Bua Ji, bas personal matters private rakhna chahta hoon.',
+        userMessage: 'Izzat poori hai Bua Ji, bas personal baatein private rakhna chahta hoon.',
         replySender: 'bua',
-        replyText:
-          '“Chalo theek hai beta, jab tumhara mann ho tab khud bata dena.”',
+        replyText: '“Chalo theek hai beta, jab mann ho tab khud bata dena.”',
       },
     ],
     finalPunchline:
-      'Jab aap politely boundary set karte ho tab relatives aise react karte hain jaise aapne unka fundamental right cheen liya ho.',
+      'Jab aap politely boundary set karte ho tab Rishtedaar Sena aise react karti hai jaise unka fundamental right chhin gaya ho.',
     comebacks: [
       {
         strategy: 'Respect + Boundary',
-        text: '“Aap sabki izzat hai ji, bas kuch decisions hum khud handle kar rahe hain.”',
+        text: '“Aap sabki poori izzat hai ji, bas kuch decisions hum khud handle kar rahe hain.”',
       },
       {
         strategy: 'Calm Reset',
-        text: '“Mera matlab hurt karne ka nahi tha, bas abhi us topic pe baat nahi karni.”',
+        text: '“Dil dukhane ka matlab nahi tha, bas is topic pe abhi baat nahi karni.”',
       },
     ],
   },
 };
 
-// Dynamic fallback builder for scenarios not matching one of the 14 dedicated templates above
-export function buildGenericScenario(situation, rawText) {
+export function buildGenericScenario(situation) {
   const { topic, situationType, cueSnippet } = situation;
 
-  // Pick 2-4 relevant characters logically by topic + situationType
   let relatives = ['bua', 'mamaji', 'cousin'];
   if (topic === 'Education') {
     relatives =
@@ -1111,62 +1258,74 @@ export function buildGenericScenario(situation, rawText) {
         : ['bua', 'dadi', 'cousin'];
   }
 
+  const heroReplies = [
+    {
+      speaker: 'Bua Ji',
+      angle: situationType === 'Achievement' ? 'Comparison' : 'Taana',
+      text:
+        situationType === 'Achievement'
+          ? `“‘${cueSnippet}’ acha hai beta, par pados wale uncle ka beta toh isse bhi aage nikal gaya na! 🙄”`
+          : `“Beta ‘${cueSnippet}’ sunkar sab pooch rahe hain — aage ka kya socha hai, ya bas aise hi chalega? 🤔”`,
+    },
+    {
+      speaker: 'Tau Ji',
+      angle: 'Pehle Hi Kaha Tha',
+      text: `“Hum toh pehle hi keh rahe the thoda soch ke chalo — par tumne suna kab hamari baat? 😤”`,
+    },
+    {
+      speaker: 'Cousin',
+      angle: 'Sarcasm',
+      text: `“Bro ‘${cueSnippet}’ bolte hi 3 rishtedaar expert ban ke aa jayenge — tu sirf haan bol ke nikal le 💅”`,
+    },
+  ];
+
   const dialogues = {
     bua: {
       badge: 'CURIOUS PROBE',
-      dialogue:
-        situationType === 'Achievement'
-          ? `“Wah, '${cueSnippet}' sunkar acha laga! Waise ab aage ka next step kya socha hai — log toh ab aur badi umeed laga rahe hain.”`
-          : `“Beta '${cueSnippet}' ke baare mein suna… yeh achanak hua ya kaafi time se chal raha tha? Ghar mein sabne kaise liya?”`,
+      dialogue: heroReplies[0].text,
       tag: 'Investigative follow-up',
     },
     mamaji: {
-      badge: 'PRACTICAL PLAN',
-      dialogue:
-        situationType === 'Uncertainty'
-          ? `“Confusion mein galat step mat uthana. Mere paas 2-3 solid options hain is ${topic.toLowerCase()} matter ke liye — shaam ko 15 minute call kar lena.”`
-          : `“Dekho '${cueSnippet}' theek hai, par iske saath long-term financial aur career safety bhi dekhni padti hai. Ek backup hamesha rakho.”`,
+      badge: 'UNSOLICITED PLAN',
+      dialogue: `“‘${cueSnippet}’ suna — dekho bina backup ke mat chalna, shaam ko call karo main sahi plan batata hoon!”`,
       tag: 'Advice mode active',
     },
     dadi: {
       badge: 'EMOTIONAL HEART',
       dialogue:
         situationType === 'Failure' || situationType === 'Uncertainty'
-          ? `“Itna mat soch mere bache, zindagi mein sab aata-jaata rehta hai. Aaj time pe khana kha lena aur bhagwan pe bharosa rakh.”`
-          : `“Mujhe poora bharosa hai tum jo bhi karoge soch-samajh ke karoge, bas apni sehat aur gharwalon ka dhyan rakhna beta.”`,
-      tag: 'Warm traditional wisdom',
+          ? `“Itna mat soch mere bache, zindagi mein sab theek ho jaata hai — bas time pe khaana kha lena.”`
+          : `“Mujhe bharosa hai tum sahi karoge beta, bas apni sehat aur gharwalon ka dhyan rakhna!”`,
+      tag: 'Warm Dadi care',
     },
     tauji: {
-      badge: 'STATUS & ORDER',
-      dialogue:
-        `“Dekho personal choice apni jagah hai, par '${cueSnippet}' jaise maamlon mein parivaar ki izzat aur practical stability dono dekhni chahiye.”`,
-      tag: 'Bench authority',
+      badge: 'PEHLE HI KAHA THA',
+      dialogue: heroReplies[1].text,
+      tag: 'Authority verdict',
     },
     aunty: {
       badge: 'COLONY UPDATE',
-      dialogue:
-        `“Arre waise main toh kisi ke kaam mein bolti nahi, par '${cueSnippet}' jaise baat colony mein bahut jaldi phail jaati hai — socha bata doon!”`,
-      tag: 'Concerned gossip alert',
+      dialogue: `“Main toh kuch bolti nahi beta, par ‘${cueSnippet}’ jaisi baat colony mein bahut jaldi phailti hai! 🙄”`,
+      tag: 'Concerned gossip',
     },
     cousin: {
       badge: 'GEN-Z DECODE',
-      dialogue:
-        `“Bro '${cueSnippet}' sunke abhi 3 log gyaan dene aayenge — tu sirf haan mein sir hila ke apna kaam karta reh, sab chill ho jayega.”`,
-      tag: 'Silent survival ally',
+      dialogue: heroReplies[2].text,
+      tag: 'Silent ally',
     },
   };
 
   const whatsapp = [
     {
       sender: relatives[0],
-      text: `Sabne dekha kya? "${cueSnippet}" — thoda discuss toh karna padega ispe.`,
+      text: `Sabne dekha kya? "${cueSnippet}" — ab ispe charcha toh hogi!`,
     },
     {
       sender: relatives[1],
       text:
         situationType === 'Achievement'
-          ? 'Bahut badhiya hai! Bas aage ki planning bhi strong rakhni chahiye.'
-          : 'Koi jaldi-baazi nahi karni chahiye, aaram se soch ke kadam uthana.',
+          ? 'Bahut badhiya! Bas aage aur bada target rakhna.'
+          : 'Aaram se soch ke kadam uthana, hum toh pehle hi samjha rahe the.',
     },
     ...(relatives[2]
       ? [
@@ -1174,48 +1333,40 @@ export function buildGenericScenario(situation, rawText) {
             sender: relatives[2],
             text:
               relatives[2] === 'cousin'
-                ? 'Guys relax, unko apni pace pe figure out karne do!'
-                : 'Bilkul sahi baat, parivaar saath ho toh sab hal nikal aata hai.',
+                ? 'Guys relax, unko apni life khud figure out karne do 🙄'
+                : 'Bilkul sahi baat, parivaar se pooch ke chalna chahiye.',
           },
         ]
       : []),
   ];
 
-  const finalPunchline =
-    situationType === 'Achievement'
-      ? 'Khaandaan mein acchi khabar par taali kam aur “ab aage ka kya plan hai?” zyaada bajta hai.'
-      : `Chaahe situation koi bhi ho, 2–3 rishtedaar hamesha aise ready rehte hain jaise aapki life unka weekend project ho.`;
-
-  const comebacks = [
-    {
-      strategy: 'Grey Rock',
-      text: '“Haan ji bilkul, sab control mein hai — dheere-dheere sab set ho raha hai.”',
-    },
-    {
-      strategy: 'Polite Deflect',
-      text: '“Aapki salah note kar li hai ji, waqt aane pe zaroor update dunga!”',
-    },
-    {
-      strategy: 'Topic Flip',
-      text: '“Mera toh chal raha hai, aap batao ghar pe sab log kaise hain aajkal?”',
-    },
-  ];
-
   return {
     relatives,
+    heroReplies,
     dialogues,
     whatsapp,
     quickReplies: [
       {
         id: 'handled',
         userLabel: 'Sab sorted hai, tension mat lo',
-        userMessage: 'Tension mat lo sab log, maine sab soch-samajh ke plan kiya hai.',
+        userMessage: 'Tension mat lo sab log, maine sab plan kar rakha hai.',
         replySender: relatives[0],
-        replyText:
-          '“Chalo agar tumne sab soch liya hai toh bahut badhiya, bas humse touch mein rehna.”',
+        replyText: '“Chalo agar tumne soch liya hai toh badhiya, touch mein rehna.”',
       },
     ],
-    finalPunchline,
-    comebacks,
+    finalPunchline:
+      situationType === 'Achievement'
+        ? 'Rishtedaar Sena mein khushi pe taali kam aur “ab next kya?” zyaada bajta hai.'
+        : 'Situation koi bhi ho, 2–3 rishtedaar hamesha aise ready rehte hain jaise aapki life unka weekend project ho.',
+    comebacks: [
+      {
+        strategy: 'Grey Rock',
+        text: '“Haan ji bilkul, sab control mein hai — dheere-dheere sab set ho raha hai.”',
+      },
+      {
+        strategy: 'Polite Deflect',
+        text: '“Aapki salah note kar li hai ji, update aane pe zaroor bataunga!”',
+      },
+    ],
   };
 }

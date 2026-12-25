@@ -2,6 +2,7 @@ import { analyzeSituation } from './situationAnalyzer.js';
 import { calculateLogicalRiskScore } from './riskScorer.js';
 import {
   CHARACTER_META,
+  FALLBACK_TAANAS,
   SCENARIO_TEMPLATES,
   buildGenericScenario,
 } from '../data/dialogueLibrary.js';
@@ -40,8 +41,8 @@ function buildChecklistForSituation(situation) {
   if (topic === 'Marriage' || topic === 'Relationship') {
     return [
       {
-        id: 'kundali-shield',
-        label: '“Pandit ji ne abhi 1 saal rukne ko bola hai” card khel do',
+        id: 'astro-shield',
+        label: '“Family Guru ne abhi 1 saal rukne ko bola hai” card khel do',
         reduction: 16,
       },
       {
@@ -102,81 +103,165 @@ function buildChecklistForSituation(situation) {
 }
 
 export function generateVerdictReport(confessionText, selectedTopic = 'auto') {
-  // Phase 1: Analyze user input
-  const situation = analyzeSituation(confessionText, selectedTopic);
+  try {
+    const situation = analyzeSituation(confessionText, selectedTopic);
+    const template =
+      SCENARIO_TEMPLATES[situation.scenarioKey] ||
+      buildGenericScenario(situation);
 
-  // Phase 2 & 3: Select 2–4 relevant relatives + Reddit-grounded Hinglish dialogues
-  const template =
-    SCENARIO_TEMPLATES[situation.scenarioKey] ||
-    buildGenericScenario(situation, confessionText);
+    const activeRelativeIds = template.relatives.slice(0, 4);
 
-  const activeRelativeIds = template.relatives.slice(0, 4);
+    const verdicts = activeRelativeIds.map((relId) => {
+      const meta = CHARACTER_META[relId];
+      const line = template.dialogues[relId];
+      return {
+        ...meta,
+        badge: line.badge,
+        dialogue: line.dialogue,
+        tag: line.tag,
+      };
+    });
 
-  const verdicts = activeRelativeIds.map((relId) => {
-    const meta = CHARACTER_META[relId];
-    const line = template.dialogues[relId];
+    const heroReplies =
+      template.heroReplies && template.heroReplies.length > 0
+        ? template.heroReplies
+        : FALLBACK_TAANAS;
+
+    const risk = calculateLogicalRiskScore(confessionText, situation);
+
+    const whatsappMessages = template.whatsapp.map((item, idx) => {
+      const meta = CHARACTER_META[item.sender];
+      return {
+        id: idx + 1,
+        sender: meta.name,
+        tone: meta.tone,
+        time: `10:${41 + idx} PM`,
+        replyTo: null,
+        text: item.text,
+        forwarded: Boolean(item.forwarded),
+      };
+    });
+
+    const whatsappReplies = (template.quickReplies || []).map((reply) => {
+      const meta = CHARACTER_META[reply.replySender] || CHARACTER_META.bua;
+      return {
+        id: reply.id,
+        userLabel: reply.userLabel,
+        userMessage: reply.userMessage,
+        replySender: meta.name,
+        replyTone: meta.tone,
+        replyText: reply.replyText,
+      };
+    });
+
+    const matchedMemes = getRelevantMemes(
+      situation.memeCategory,
+      situation.scenarioKey
+    );
+    const featuredMeme = matchedMemes[0] || MEME_CATALOG[0];
+
     return {
-      ...meta,
-      badge: line.badge,
-      dialogue: line.dialogue,
-      tag: line.tag,
+      category: situation.memeCategory,
+      situation,
+      selectionReason:
+        template.reasonForSelection ||
+        `Is ${situation.topic.toLowerCase()} situation ke liye ${activeRelativeIds.length} sabse relevant rishtedaar activate hue hain.`,
+      heroReplies,
+      riskScore: risk.score,
+      tier: risk.tier,
+      scoreReason: risk.reason,
+      scoreFactors: risk.factors,
+      metrics: risk.metrics,
+      verdicts,
+      whatsappMessages,
+      whatsappReplies,
+      featuredMeme,
+      matchedMemes,
+      allMemes: MEME_CATALOG,
+      finalPunchline: template.finalPunchline,
+      survivalComebacks: template.comebacks,
+      survivalChecklist: buildChecklistForSituation(situation),
     };
-  });
+  } catch {
+    // Zero-error funny fallback: never show a boring/broken error state
+    const fallbackVerdicts = ['bua', 'mamaji', 'cousin'].map((id, idx) => ({
+      ...CHARACTER_META[id],
+      badge: FALLBACK_TAANAS[idx].angle.toUpperCase(),
+      dialogue: FALLBACK_TAANAS[idx].text,
+      tag: 'Rishtedaar Sena Standby',
+    }));
 
-  // Phase 5: Logical Social Risk Score + funny transparent explanation
-  const risk = calculateLogicalRiskScore(confessionText, situation);
-
-  // Phase 6: Believable WhatsApp chat using only relevant/selected characters
-  const whatsappMessages = template.whatsapp.map((item, idx) => {
-    const meta = CHARACTER_META[item.sender];
     return {
-      id: idx + 1,
-      sender: meta.name,
-      tone: meta.tone,
-      time: `10:${41 + idx} PM`,
-      replyTo: null,
-      text: item.text,
-      forwarded: Boolean(item.forwarded),
+      category: 'relatives',
+      situation: {
+        topic: 'Other',
+        situationType: 'Personal choice',
+        emotionalContext: 'Confidence',
+        mainConflict: 'Khaandaan bina pooche comment karne ko ready hai.',
+        memeCategory: 'relatives',
+        summary: `Tumne "${confessionText}" bataya aur Rishtedaar Sena turant active ho gayi.`,
+        cueSnippet: confessionText.slice(0, 45),
+      },
+      selectionReason: 'Rishtedaar Sena ke 3 sabse active members standby par the.',
+      heroReplies: FALLBACK_TAANAS,
+      riskScore: 72,
+      tier: {
+        label: 'TEEKHI CHAI GOSSIP',
+        badge: 'LIVE DRAMA',
+        summary: 'Bua Ji aur Mamaji dono apni opinion ready rakh ke baithe hain.',
+      },
+      scoreReason: 'Koi bhi update aaye, pados wale uncle ka beta comparison mein ready rehta hai.',
+      scoreFactors: [
+        { id: 'controversy', label: 'Family Controversy', points: 18, max: 28 },
+        { id: 'tradition', label: 'Parampara Challenge', points: 18, max: 27 },
+        { id: 'comparison', label: 'Comparison & Advice Bait', points: 20, max: 25 },
+        { id: 'visibility', label: 'Gossip / Shock Value', points: 16, max: 20 },
+      ],
+      metrics: [
+        { label: 'Chai Pe Charcha', value: '25 mins' },
+        { label: 'Taana Intensity', value: 'Teekhi Mirchi' },
+        { label: 'Comparison Chance', value: '80%' },
+      ],
+      verdicts: fallbackVerdicts,
+      whatsappMessages: [
+        {
+          id: 1,
+          sender: 'Bua Ji',
+          tone: 'red',
+          time: '10:41 PM',
+          replyTo: null,
+          text: FALLBACK_TAANAS[0].text,
+          forwarded: false,
+        },
+        {
+          id: 2,
+          sender: 'Mamaji',
+          tone: 'orange',
+          time: '10:42 PM',
+          replyTo: null,
+          text: FALLBACK_TAANAS[1].text,
+          forwarded: false,
+        },
+      ],
+      whatsappReplies: [],
+      featuredMeme: MEME_CATALOG[3],
+      matchedMemes: MEME_CATALOG.slice(3, 6),
+      allMemes: MEME_CATALOG,
+      finalPunchline:
+        'Koi bhi decision lo — Rishtedaar Sena ko usmein ek kami toh mil hi jaati hai!',
+      survivalComebacks: [
+        {
+          strategy: 'Grey Rock',
+          text: '“Sab bhagwaan ki daya se theek chal raha hai ji!”',
+        },
+      ],
+      survivalChecklist: [
+        {
+          id: 'grey-rock',
+          label: 'Smile karke “Ji bilkul” bol ke chai le aao',
+          reduction: 14,
+        },
+      ],
     };
-  });
-
-  const whatsappReplies = (template.quickReplies || []).map((reply) => {
-    const meta = CHARACTER_META[reply.replySender] || CHARACTER_META.bua;
-    return {
-      id: reply.id,
-      userLabel: reply.userLabel,
-      userMessage: reply.userMessage,
-      replySender: meta.name,
-      replyTone: meta.tone,
-      replyText: reply.replyText,
-    };
-  });
-
-  const matchedMemes = getRelevantMemes(
-    situation.memeCategory,
-    situation.scenarioKey
-  );
-  const featuredMeme = matchedMemes[0] || MEME_CATALOG[0];
-
-  return {
-    category: situation.memeCategory,
-    situation,
-    selectionReason:
-      template.reasonForSelection ||
-      `Is ${situation.topic.toLowerCase()} situation ke liye ${activeRelativeIds.length} sabse relevant rishtedaar activate hue hain.`,
-    riskScore: risk.score,
-    tier: risk.tier,
-    scoreReason: risk.reason,
-    scoreFactors: risk.factors,
-    metrics: risk.metrics,
-    verdicts,
-    whatsappMessages,
-    whatsappReplies,
-    featuredMeme,
-    matchedMemes,
-    allMemes: MEME_CATALOG,
-    finalPunchline: template.finalPunchline,
-    survivalComebacks: template.comebacks,
-    survivalChecklist: buildChecklistForSituation(situation),
-  };
+  }
 }

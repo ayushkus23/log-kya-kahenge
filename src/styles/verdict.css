@@ -38,12 +38,67 @@
 }
 
 .verdict-hero__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5.2vw, 3.85rem);
+  font-family: var(--font-poster);
+  font-size: clamp(2.15rem, 5.4vw, 4rem);
   line-height: 0.98;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Punchy Hero Reply Card (1-2 Line Instant Roast) */
+.hero-reply-card {
+  background-color: var(--red);
+  color: var(--cream-soft);
+  border: var(--border-thick);
+  border-radius: 16px;
+  padding: clamp(1.2rem, 3vw, 1.75rem);
+  box-shadow: 9px 9px 0 var(--yellow), 12px 12px 0 var(--ink);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-reply-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-reply-card__user-echo {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--yellow-soft);
+  font-weight: 600;
+}
+
+.hero-reply-card__quote {
+  font-family: var(--font-poster);
+  font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+  line-height: 1.22;
+  color: var(--cream-soft);
+  animation: message-pop 0.3s ease-out both;
+}
+
+.hero-reply-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-share-meme {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.btn-share-meme:hover {
+  background-color: var(--cream-soft);
+  color: var(--ink);
 }
 
 .situation-summary {
@@ -586,6 +641,7 @@
 .btn-survival:hover {
   transform: translate(-2px, -2px);
   box-shadow: 7px 7px 0 var(--red);
+  animation: na-na-shake 0.44s ease-in-out;
 }
 
 .btn-survival--on {
@@ -842,6 +898,13 @@
   color: var(--red-dark);
 }
 
+.verdict-card__btns {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
 .verdict-card__react {
   background-color: var(--cream-soft);
   border: var(--border-thin);
@@ -851,6 +914,10 @@
   font-weight: 700;
   box-shadow: 2px 2px 0 var(--ink);
   transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.verdict-card__share {
+  background-color: var(--yellow-soft);
 }
 
 .verdict-card__react:hover {
@@ -1098,6 +1165,173 @@
   justify-content: center;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+/* ---------- Share as Meme Modal (WhatsApp Status Card) ---------- */
+.share-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(23, 18, 16, 0.74);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.share-modal {
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--paper);
+  border: var(--border-thick);
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 10px 10px 0 var(--yellow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  animation: message-pop 0.25s ease-out both;
+}
+
+.share-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.share-modal__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: var(--border-thin);
+  background-color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.share-modal__angles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* 9:16-inspired WhatsApp Status Card Preview */
+.status-preview {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(23, 18, 16, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: var(--border-thick);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-md);
+}
+
+.status-preview__top {
+  background-color: var(--yellow);
+  border-bottom: var(--border-thick);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.status-preview__brand {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+
+.status-preview__logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.status-preview__user {
+  margin-inline: 1rem;
+  background-color: var(--paper);
+  border: var(--border-thin);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.status-preview__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 0.2rem;
+}
+
+.status-preview__user-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.status-preview__reply {
+  margin-inline: 1rem;
+  background-color: var(--red);
+  color: var(--cream-soft);
+  border: var(--border-thick);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 5px 5px 0 var(--yellow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.status-preview__reply-text {
+  font-family: var(--font-poster);
+  font-size: 1.18rem;
+  line-height: 1.28;
+}
+
+.status-preview__footer {
+  background-color: var(--ink);
+  color: var(--cream);
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.status-preview__risk {
+  color: var(--yellow);
+}
+
+.share-modal__status {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.share-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
 }
 
 /* ---------- Responsive ---------- */

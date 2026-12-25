@@ -120,7 +120,7 @@ export const MEME_CATALOG = [
     templateName: 'Panik Kalm Panik',
     setupLine: 'Result aaya (PANIK) → 92% aaye (KALM) → Bua: “Bas 3% aur?” (PANIK)',
     reactionCaption:
-      'Goals kabhi khatam nahi hote jab tak padosi ke bete ke 98% aa rahe hain.',
+      'Goals kabhi khatam nahi hote jab tak pados wale uncle ke bete ke 98% aa rahe hain.',
     imagePath: '/memes/education/panik-kalm-panik.png',
     expectedLocation: 'public/memes/education/panik-kalm-panik.png',
     tone: 'red',
@@ -199,7 +199,7 @@ export const MEME_CATALOG = [
     id: 'gossip-disaster-girl',
     category: 'gossip',
     templateName: 'Disaster Girl',
-    setupLine: 'Cousin (Rohan) tumhara private screenshot Family Group mein daal ke:',
+    setupLine: 'Cousin tumhara private screenshot Family Group mein daal ke:',
     reactionCaption:
       '“Mummy dekho bhaiya kya kar raha hai” — aur khud chupke se popcorn khate hue.',
     imagePath: '/memes/gossip/disaster-girl.jpg',

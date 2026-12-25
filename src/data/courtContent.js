@@ -1,10 +1,10 @@
 export const TICKER_ITEMS = [
-  'Sharma ji ke bete ne NAYA plot le liya — teesri baar is mahine',
-  'Bua Ji ne 2018 ki shaadi ka blur screenshot wapas forward kiya hai',
-  'BREAKING: Raat 11:05 PM ghar aane par Tau Ji ne emergency baithak bulayi',
-  'Family WhatsApp Group mein abhi 14 log ek saath typing kar rahe hain',
-  'Pados Wali Aunty ne balcony ka parda 2.4 inch khiska liya hai — alert rahein',
-  'Cousin bola “Bro main tere side hoon”, par screenshot Mummy ko bhej diya',
+  'Pados Wale Uncle ke bete ne teesra startup pitch kiya — ab tumhari baari 🤔',
+  'Bua Ji ne 2018 ki shaadi ka screenshot wapas group pe bhej diya 🙄',
+  'TAZA KHABAR: Raat 11:05 PM ghar aane par Tau Ji ne emergency baithak bulayi',
+  'Rishtedaar Sena WhatsApp Group mein abhi 14 log ek saath typing kar rahe hain 😤',
+  'Pados Wali Aunty ne balcony ka parda 2 inch khiska liya hai — alert rahein 💅',
+  'Cousin bola “Bro main tere side hoon”, par screenshot ghar pe bhej diya',
 ];
 
 export const HIGHLIGHTS = [
@@ -15,7 +15,7 @@ export const HIGHLIGHTS = [
     kicker: 'Bina Pooche',
     title: '100% Unwanted Salah',
     description:
-      'Shaadi ka buffet ho ya lift ka safar — bina maange career aur life gyaan guaranteed milega.',
+      'Shaadi ka buffet ho ya lift ka safar — bina maange life gyaan guaranteed milega.',
     tone: 'yellow',
   },
   {
@@ -25,7 +25,7 @@ export const HIGHLIGHTS = [
     kicker: '24x7 Active',
     title: 'Unlimited Parivaar Drama',
     description:
-      'Ek chhoti si baat pe poore khaandaan ki 3-week WhatsApp parliament baith jaati hai.',
+      'Ek chhoti si baat pe poori Rishtedaar Sena ki 3-week parliament baith jaati hai.',
     tone: 'orange',
   },
   {
@@ -41,10 +41,10 @@ export const HIGHLIGHTS = [
 ];
 
 export const SAMPLE_CONFESSIONS = [
-  'Raat 1 AM ko paneer butter masala order kiya aur papa ne dekh liya',
-  'Bina pooche job chhod ke Goa mein podcast shuru karne ka soch raha hoon',
-  'Arranged marriage ka rishta reject kar diya kyunki usse chai pasand nahi thi',
-  'Subah 12 baje utha aur Dadi ke saamne bol diya "abhi toh raat baki hai"',
+  'Maine job chhod di hai',
+  'Abhi shaadi nahi karni',
+  'Business start kiya hai',
+  'Raat 1 AM ko paneer order kiya aur ghar pe pakda gaya',
 ];
 
 export const CAST_MEMBERS = [
@@ -55,16 +55,16 @@ export const CAST_MEMBERS = [
     initials: 'BJ',
     tone: 'red',
     sampleTaana:
-      '"Main toh bas bhale ke liye bol rahi thi... bura lag gaya kya beta?"',
+      '“Main toh bas bhale ke liye pooch rahi thi beta… bura lag gaya kya? 🙄”',
   },
   {
     id: 'mamaji',
     name: 'Mamaji',
-    role: 'WhatsApp CEO',
+    role: 'Unsolicited Advice CEO',
     initials: 'MJ',
     tone: 'orange',
     sampleTaana:
-      '"Dekho beta, mere dost ke saale ka ladka toh Canada mein settle hai..."',
+      '“Pados wale uncle ka beta toh CEO ban gaya, tum abhi bhi experiment hi kar rahe ho?”',
   },
   {
     id: 'dadi',
@@ -73,16 +73,16 @@ export const CAST_MEMBERS = [
     initials: 'DJ',
     tone: 'yellow',
     sampleTaana:
-      '"Meri umar ka toh khayal kar le... bas teri shaadi dekh ke jaana hai."',
+      '“Meri umar ka toh lihaaz kar le… bas teri shaadi dekh ke jaana hai.”',
   },
   {
     id: 'tauji',
     name: 'Tau Ji',
-    role: 'Supreme Court Judge',
+    role: 'Rishtedaar Sena Chief',
     initials: 'TJ',
     tone: 'black',
     sampleTaana:
-      '"Yeh sab phone ki galti hai. Subah 5 baje uthna shuru kar, sab theek hoga."',
+      '“Hum toh pehle hi keh rahe the stable naukri karo, par tumne suna kab hamari baat? 😤”',
   },
   {
     id: 'aunty',
@@ -91,64 +91,64 @@ export const CAST_MEMBERS = [
     initials: 'PA',
     tone: 'red',
     sampleTaana:
-      '"Main toh dhaniya lene gayi thi, par yeh raat ko kaun drop karke gaya?"',
+      '“Main toh bas dhaniya lene gayi thi… par raat ko woh kaun drop karke gaya? 💅”',
   },
   {
     id: 'cousin',
-    name: 'Cousin (Rohan)',
-    role: 'Double Agent',
-    initials: 'CR',
+    name: 'Cousin',
+    role: 'Sarcastic Double Agent',
+    initials: 'CZ',
     tone: 'orange',
     sampleTaana:
-      '"Bhai tu tension mat le main sambhal lunga" (already forwarded to Mummy).',
+      '“Bhai tu tension mat le main sambhal lunga — (already forwarded to Mummy) 😂”',
   },
 ];
 
 export const INVESTIGATION_STEPS = [
   {
-    message: 'Bua Ji saboot ikattha kar rahi hain...',
+    message: 'Rishtedaar soch rahe hain... 🤔',
     submessage:
-      '2017 ki shaadi ke blurry photos zoom karke purani galti se link kar rahi hain.',
+      'Pados Wale Uncle ke bete ke achievements ke saath tumhari file compare ho rahi hai.',
     relative: 'Bua Ji',
     initials: 'BJ',
     tone: 'red',
     action: 'Purane taano ka archive khol rahi hain',
-    activeStatus: 'DIGGING',
+    activeStatus: 'SOCHING...',
   },
   {
-    message: 'Mamaji ne WhatsApp chat mein entry maari...',
+    message: 'Rishtedaar Sena mein charcha chal rahi hai... ☕',
     submessage:
-      '“Beta meri baat dhyan se suno” se shuru hone wala 12-paragraph essay type ho raha hai.',
+      '“Beta meri baat dhyan se suno” se shuru hone wala taana load ho raha hai.',
     relative: 'Mamaji',
     initials: 'MJ',
     tone: 'orange',
-    action: 'LinkedIn + Good Morning gyaan load kar rahe hain',
+    action: 'Unsolicited advice draft kar rahe hain',
     activeStatus: 'TYPING...',
   },
   {
-    message: 'Pados Wali Aunty ne parda khiskaya...',
+    message: 'Pados Wali Aunty ne parda khiskaya... 🙄',
     submessage:
-      'Balcony se 4K zoom confirm. Sector 4 ke teen aur gharon ko signal bhej diya gaya.',
+      'Colony ke baaki gharon ko breaking gossip dispatch karne ki taiyari.',
     relative: 'Pados Wali Aunty',
     initials: 'PA',
     tone: 'yellow',
-    action: 'Aane-jaane ka exact time log kar rahi hain',
+    action: 'Balcony se latest update verify kar rahi hain',
     activeStatus: 'CCTV ON',
   },
   {
-    message: 'Dadi Ji emotional blackmail charge kar rahi hain...',
+    message: 'Dadi Ji emotional dialogue charge kar rahi hain...',
     submessage:
-      '“Hamare zamane mein toh...” aur “Kaali mirch ghumao ispe” ka combo ready ho raha hai.',
+      '“Hamare zamane mein toh…” aur “Nazar utaaro iski” combo ready ho raha hai.',
     relative: 'Dadi Ji',
     initials: 'DJ',
     tone: 'yellow',
-    action: 'Nazar utarne aur shaadi pressure ki tayyari',
-    activeStatus: 'PRAYING',
+    action: 'Emotional shield & mithai check',
+    activeStatus: 'WORRIED',
   },
   {
-    message: 'Tau Ji ne chashma naak ke neeche kiya...',
+    message: 'Tau Ji chashma naak ke neeche kar rahe hain... 😤',
     submessage:
-      'Har problem ka ek hi ilaaj calculate ho raha hai: subah 5 baje uthna aur doodh peena.',
+      'Har problem ka antim ilaj calculate ho raha hai: subah 5 baje uthna!',
     relative: 'Tau Ji',
     initials: 'TJ',
     tone: 'black',
@@ -156,13 +156,13 @@ export const INVESTIGATION_STEPS = [
     activeStatus: 'JUDGING',
   },
   {
-    message: 'Cousin ne teri secret story leak kar di...',
+    message: 'Cousin ne screenshot save kar liya hai... 💅',
     submessage:
-      'DM mein “Bro I got you” bol ke turant Family Group mein screenshot daal diya.',
-    relative: 'Cousin (Rohan)',
-    initials: 'CR',
+      'DM mein support dikha ke family group ke liye popcorn ready kar raha hai.',
+    relative: 'Cousin',
+    initials: 'CZ',
     tone: 'orange',
-    action: 'Aag mein ghee aur laughing emojis daal raha hai',
-    activeStatus: 'SNITCHED',
+    action: 'Asli hypocrisy expose karne ko ready',
+    activeStatus: 'READY',
   },
 ];

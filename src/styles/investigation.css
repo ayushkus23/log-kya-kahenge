@@ -564,6 +564,7 @@
 .btn-action:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--ink);
+  animation: na-na-shake 0.42s ease-in-out;
 }
 
 .btn-action:active {

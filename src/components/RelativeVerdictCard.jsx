@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function RelativeVerdictCard({ verdict }) {
+function RelativeVerdictCard({ verdict, onShareMeme }) {
   const [reacted, setReacted] = useState(false);
 
   return (
@@ -29,16 +29,34 @@ function RelativeVerdictCard({ verdict }) {
       <div className="verdict-card__footer">
         <span className="verdict-card__tag">{verdict.tag}</span>
 
-        <button
-          type="button"
-          className={`verdict-card__react ${
-            reacted ? 'verdict-card__react--active' : ''
-          }`}
-          onClick={() => setReacted((prev) => !prev)}
-          aria-pressed={reacted}
-        >
-          {reacted ? 'Dil Pe Lag Gayi 💀' : 'Seh Lenge Thoda 😅'}
-        </button>
+        <div className="verdict-card__btns">
+          <button
+            type="button"
+            className={`verdict-card__react ${
+              reacted ? 'verdict-card__react--active' : ''
+            }`}
+            onClick={() => setReacted((prev) => !prev)}
+            aria-pressed={reacted}
+          >
+            {reacted ? 'Bilkul Sahi 😂' : 'Dil Pe Lagi 🙄'}
+          </button>
+
+          {onShareMeme && (
+            <button
+              type="button"
+              className="verdict-card__react verdict-card__share"
+              onClick={() =>
+                onShareMeme({
+                  speaker: verdict.name,
+                  angle: verdict.badge,
+                  text: verdict.dialogue,
+                })
+              }
+            >
+              Share Meme 📤
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );

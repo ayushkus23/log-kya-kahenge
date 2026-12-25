@@ -10,7 +10,7 @@ function CastStrip() {
     <section className="cast-section" aria-label="Adalat ke khaas rishtedaar">
       <div className="section-divider">
         <span className="section-divider__text">
-          Adalat Ki Bench • 6 Khatarnaak Rishtedaar
+          Rishtedaar Sena • 6 Khatarnaak Rishtedaar
         </span>
       </div>
 

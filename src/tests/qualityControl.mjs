@@ -113,6 +113,24 @@ const TEST_SCENARIOS = [
     expectedTopic: 'Other',
     expectedType: 'Uncertainty',
   },
+  {
+    name: 'Hinglish Exact: Maine job chhod di hai',
+    input: 'Maine job chhod di hai',
+    expectedTopic: 'Career',
+    expectedType: 'Decision',
+  },
+  {
+    name: 'Hinglish Exact: Abhi shaadi nahi karni',
+    input: 'Abhi shaadi nahi karni',
+    expectedTopic: 'Marriage',
+    expectedType: 'Controversial opinion',
+  },
+  {
+    name: 'Hinglish Exact: Business start kiya hai',
+    input: 'Business start kiya hai',
+    expectedTopic: 'Career',
+    expectedType: 'Decision',
+  },
 ];
 
 const results = [];
@@ -141,7 +159,16 @@ for (const scenario of TEST_SCENARIOS) {
   assert.ok(report.whatsappMessages.length >= 2, 'Expected believable WhatsApp thread');
   assert.ok(report.featuredMeme && report.featuredMeme.imagePath, 'Expected featured meme slot');
   assert.ok(report.finalPunchline.length > 15, 'Expected memorable final punchline');
+  assert.ok(report.heroReplies.length >= 1, 'Expected at least 1 hero punchline reply');
   assert.ok(report.survivalComebacks.length >= 2, 'Expected context-specific comebacks');
+
+  // Ensure no banned surname/caste words appear in output
+  for (const v of report.verdicts) {
+    assert.ok(
+      !/(sharma|verma|pandit|biradari|gotra|caste)/i.test(v.dialogue),
+      `${scenario.name}: banned surname/community term in ${v.dialogue}`
+    );
+  }
 
   // Ensure no duplicate dialogues within the same report
   const uniqueInReport = new Set(report.verdicts.map((v) => v.dialogue));
