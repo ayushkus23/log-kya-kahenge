@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CharacterAvatar from './CharacterAvatar.jsx';
 import RishtedaarLogo from './RishtedaarLogo.jsx';
 
 function pickSituationEmoji(situation, angle = '') {
@@ -15,6 +16,12 @@ function pickSituationEmoji(situation, angle = '') {
   if (type === 'Uncertainty') return '🤔';
   if (type === 'Failure') return '😮‍💨';
   return '💅';
+}
+
+function getRiskLabel(score) {
+  if (score >= 82) return 'Khatre Ki Ghanti';
+  if (score >= 60) return 'Chai Garam Hai';
+  return 'Manageable Drama';
 }
 
 function InstantResultCard({
@@ -38,6 +45,7 @@ function InstantResultCard({
   };
 
   const bigEmoji = pickSituationEmoji(report.situation, activeReply.angle);
+  const riskScore = report.riskScore;
 
   return (
     <article
@@ -54,54 +62,118 @@ function InstantResultCard({
         <span className="confetti-bit confetti-bit--6" />
       </div>
 
-      {/* Subtle CSS chai-cup stain & Uncle mascot watermark */}
-      <span className="instant-card__chai-stain" aria-hidden="true" />
+      {/* Cute mascot watermark tucked cleanly in bottom-right */}
       <RishtedaarLogo
         variant="watermark"
         className="instant-card__watermark"
       />
 
-      {/* Top card bar */}
+      {/* Top card bar: Big cute cartoon character + reaction sticker */}
       <div className="instant-card__header">
         <div className="instant-card__brand">
-          <RishtedaarLogo variant="mini" />
-          <div>
+          <CharacterAvatar
+            speaker={activeReply.speaker}
+            className="instant-card__avatar"
+          />
+          <div className="instant-card__speaker-meta">
             <span className="instant-card__speaker">
-              {activeReply.speaker} • {activeReply.angle}
+              {activeReply.speaker}
             </span>
-            <span className="instant-card__case">
-              SOCIAL RISK {report.riskScore}/100
+            <span className="instant-card__angle-pill">
+              {activeReply.angle}
             </span>
           </div>
         </div>
 
-        <span className="instant-card__emoji" aria-hidden="true">
+        <span
+          className="instant-card__emoji-badge"
+          aria-hidden="true"
+        >
           {bigEmoji}
         </span>
       </div>
 
-      {/* Punchy 1-2 line reply */}
-      <blockquote className="instant-card__quote" key={replyIndex}>
-        {activeReply.text}
-      </blockquote>
+      {/* Visual Social Risk Gauge (green -> yellow -> orange -> maroon gradient) */}
+      <div className="instant-risk" aria-label={`Social Risk ${riskScore} out of 100`}>
+        <div className="instant-risk__top">
+          <span className="instant-risk__title">
+            SOCIAL RISK • {getRiskLabel(riskScore)}
+          </span>
+          <span className="instant-risk__score">{riskScore}/100</span>
+        </div>
 
-      {/* Clean, focused actions right inside card */}
+        <div className="instant-risk__track">
+          <div
+            className="instant-risk__fill"
+            style={{ width: `${riskScore}%` }}
+          />
+          <span
+            className="instant-risk__pin"
+            style={{ left: `calc(${riskScore}% - 8px)` }}
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+
+      {/* Maroon Taana Box with decorative stitched border & cute steaming Chai doodle */}
+      <div className="instant-card__quote-wrap">
+        <svg
+          viewBox="0 0 48 48"
+          className="instant-card__chai-doodle"
+          aria-hidden="true"
+        >
+          {/* Steam puffs */}
+          <path
+            d="M17 13 Q14 9 18 5 M24 12 Q21 8 25 4 M31 13 Q28 9 32 5"
+            fill="none"
+            stroke="#f2b705"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          {/* Cute chai cup */}
+          <path
+            d="M12 18 H34 V30 C34 36, 12 36, 12 30 Z"
+            fill="#fbf2db"
+            stroke="#171210"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          {/* Handle */}
+          <path
+            d="M34 21 C40 21, 40 29, 34 29"
+            fill="none"
+            stroke="#171210"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          {/* Chai surface */}
+          <line x1="15" y1="22" x2="31" y2="22" stroke="#df641b" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+
+        <blockquote className="instant-card__quote" key={replyIndex}>
+          {activeReply.text}
+        </blockquote>
+      </div>
+
+      {/* Playful action buttons right inside the card */}
       <div className="instant-card__actions">
         <button
           type="button"
           className="btn-action btn-action--primary btn-share-meme"
           onClick={() => onShareMeme(activeReply)}
         >
-          Share as Meme 📱
+          <span className="btn-icon-wiggle" aria-hidden="true">📱</span>
+          <span>Share as Meme</span>
         </button>
 
         {replies.length > 1 && (
           <button
             type="button"
-            className="btn-action btn-action--secondary"
+            className="btn-action btn-action--secondary btn-next-taana"
             onClick={() => setReplyIndex((prev) => (prev + 1) % replies.length)}
           >
-            Ek Aur Taana 🔄
+            <span className="btn-icon-wiggle" aria-hidden="true">🎭</span>
+            <span>Ek Aur Taana</span>
           </button>
         )}
       </div>
